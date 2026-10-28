@@ -410,3 +410,9 @@ print("(High → the ranking is persistent → turnover and costs are modest.)")
 # (§6.5), and keep the search **countable and auditable** (§6.7). Chapter 7 then
 # defines a **tradable label** and accounts for **overlap and effective sample size**
 # before trusting any significance.
+
+# %%
+
+# %%
+
+# %%
