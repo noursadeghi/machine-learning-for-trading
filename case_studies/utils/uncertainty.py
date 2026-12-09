@@ -136,6 +136,38 @@ def periods_per_year_from_setup(case_study: str) -> int:
     return int(evaluation["periods_per_year"])
 
 
+PER_PERIOD_SHARPE_FIELDS: Final[tuple[str, ...]] = (
+    "dsr_raw",
+    "dsr_mp",
+    "dsr_er",
+    "expected_max_sharpe_raw",
+    "expected_max_sharpe_mp",
+    "expected_max_sharpe_er",
+)
+"""``cohort_metrics`` columns stored per period, as ``ml4t-diagnostic``'s
+``deflated_sharpe_ratio`` returns them: the expected maximum Sharpe under the null and the
+deflated Sharpe (observed minus that maximum). ``leader_sharpe``, ``ras_leader`` and every
+``backtest_metrics`` Sharpe are stored annualized."""
+
+
+def annualize_per_period_sharpe_fields(
+    row: Mapping[str, Any],
+    periods_per_year: float,
+    fields: Iterable[str] = PER_PERIOD_SHARPE_FIELDS,
+) -> dict[str, Any]:
+    """Copy of ``row`` with its per-period Sharpe fields multiplied by ``sqrt(periods_per_year)``.
+
+    For display beside an annualized Sharpe. Missing fields and ``None`` values pass through;
+    p-values and every other field are unchanged.
+    """
+    annualizer = float(periods_per_year) ** 0.5
+    scaled = set(fields)
+    return {
+        key: value * annualizer if key in scaled and value is not None else value
+        for key, value in row.items()
+    }
+
+
 # ---------------------------------------------------------------------------
 # Block-length resolver
 # ---------------------------------------------------------------------------
@@ -1425,18 +1457,29 @@ def compute_cohort_metrics(
             out[f"expected_max_sharpe_{suffix}"] = None
             out[f"min_trl_periods_{suffix}"] = None
 
-    # RAS — Rademacher Adjusted Sharpe lower bound on leader Sharpe
+    # RAS - Rademacher Adjusted Sharpe lower bound on leader Sharpe. The bound (Paleologo
+    # 2024, Procedure 8.2) holds for the per-period Sharpe ratio of returns scaled to unit
+    # variance, with the complexity measured on those same scaled returns; its penalties
+    # are per-period quantities. The leader's bound is annualized only after subtracting
+    # them, as 16_strategy_simulation/13_ras_protocol does.
     try:
-        complexity = rademacher_complexity(
+        sigma = trial_matrix.std(axis=0, ddof=1)
+        # A flat trial contributes a zero series: Sharpe 0, and nothing to the supremum.
+        standardized = np.divide(
             trial_matrix,
+            sigma,
+            out=np.zeros_like(trial_matrix, dtype=float),
+            where=sigma > 1e-12,
+        )
+        complexity = rademacher_complexity(
+            standardized,
             n_simulations=rademacher_n_simulations,
             random_state=rademacher_seed,
         )
-        annualized_sharpes = trial_sharpes  # already annualized
         ras_result = cast(
             RASResult,
             ras_sharpe_adjustment(
-                annualized_sharpes,
+                standardized.mean(axis=0),
                 complexity=complexity,
                 n_samples=n_periods,
                 n_strategies=k_trials,
@@ -1445,7 +1488,9 @@ def compute_cohort_metrics(
         )
         out["ras_complexity"] = float(complexity)
         out["ras_n_strategies"] = float(k_trials)
-        out["ras_leader"] = float(ras_result.adjusted_values[trial_leader_idx])
+        out["ras_leader"] = float(
+            ras_result.adjusted_values[trial_leader_idx] * np.sqrt(periods_per_year)
+        )
         # RASResult reports adjusted values, not a p-value, so there is no
         # p-value to surface for the RAS adjustment.
         out["ras_pvalue"] = None
@@ -1589,6 +1634,8 @@ __all__ = [
     "compute_independent_diff_uncertainty",
     "compute_selection_adjustment",
     "compute_cohort_metrics",
+    "PER_PERIOD_SHARPE_FIELDS",
+    "annualize_per_period_sharpe_fields",
     "load_daily_returns_with_timestamp",
     "compute_reality_check",
     "load_daily_returns",

@@ -14,8 +14,11 @@ render from `collect`'s third list.
 """
 
 import importlib.util
+import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 REPO = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location(
@@ -25,6 +28,20 @@ offerings = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(offerings)
 
 NOW = datetime(2026, 9, 24, tzinfo=UTC)
+
+
+def test_closed_future_workshop_is_not_advertised_as_an_upcoming_offering():
+    props = json.loads((REPO / "tests/fixtures/maven_closed_workshop_2026_10_19.json").read_text())
+    _, cohorts, standing = offerings.collect(props, datetime(2026, 10, 19, tzinfo=UTC))
+    assert {row["slug"] for row in cohorts} == {
+        "agent-engineering",
+        "research-to-production",
+        "ml4t-ai-agents",
+    }
+    assert all(row["slug"] != "loop-engineering" for row in standing)
+    rendered = offerings.render_all([], cohorts, standing)
+    assert "loop-engineering" not in rendered
+    assert "Nov 21, 2026" in rendered
 
 
 def _course(
@@ -173,9 +190,10 @@ def test_an_undated_offering_shares_the_dated_table():
     lessons, cohorts, standing = offerings.collect(props, NOW)
     block = offerings.render_all(lessons, cohorts, standing)
     assert "| When | Offering | What you leave with |" in block
-    assert (
-        "| Self-paced | [Foundations](https://maven.com/stefan-jansen/ml4t-foundations) |" in block
-    )
+    assert "| Self-paced | [Foundations](" in block
+    target = urlsplit(re.search(r"\[Foundations\]\(([^)]+)\)", block).group(1))
+    assert target.netloc == "maven.com"
+    assert target.path == "/stefan-jansen/ml4t-foundations"
     assert "| Offering | How it runs | What you leave with |" not in block
     assert "Nothing is on the calendar right now" not in block
 
@@ -221,7 +239,9 @@ def test_an_unmapped_slug_still_renders():
         [_cohort(12, "2026-10-03T14:00:00Z")],
     )
     block = offerings.render_all(*offerings.collect(props, NOW))
-    assert "[Brand New](https://maven.com/stefan-jansen/brand-new-course)" in block
+    target = urlsplit(re.search(r"\[Brand New\]\(([^)]+)\)", block).group(1))
+    assert target.netloc == "maven.com"
+    assert target.path == "/stefan-jansen/brand-new-course"
 
 
 def test_a_theme_with_nothing_scheduled_renders_no_heading():
@@ -261,3 +281,236 @@ def test_a_free_lesson_is_themed_by_title_most_specific_first():
     assert theme("Why Multi-Agent Systems Break, and How To Fix It") == "agents"
     # Negative control: no keyword at all falls back rather than being dropped.
     assert theme("A session about nothing in particular") == offerings.OTHER_THEME
+
+
+def test_generated_paid_links_preserve_the_direct_course_and_campaign_across_refreshes():
+    props = _props(
+        [_course(10, "research-to-production", "R2P", None, fmt="full_course")],
+        [_cohort(10, "2026-12-03T17:00:00Z")],
+    )
+    block = offerings.render_all(*offerings.collect(props, NOW))
+    target = urlsplit(re.search(r"\[Research to Production\]\(([^)]+)\)", block).group(1))
+    assert (target.netloc, target.path) == ("maven.com", "/stefan-jansen/research-to-production")
+    assert parse_qs(target.query) == {
+        "utm_source": ["github"],
+        "utm_medium": ["readme"],
+        "utm_campaign": ["r2p_20261203"],
+        "utm_content": ["readme_offering_research_to_production"],
+    }
+    assert offerings.tag_readme_urls(block, block) == offerings.tag_readme_urls(
+        offerings.tag_readme_urls(block, block), block
+    )
+
+
+def test_a_multicohort_row_does_not_claim_its_single_link_promotes_one_specific_cohort():
+    props = _props(
+        [_course(11, "agent-engineering", "Agent Engineering", None)],
+        [_cohort(11, "2026-10-03T14:00:00Z"), _cohort(11, "2026-11-21T14:00:00Z")],
+    )
+    block = offerings.render_all(*offerings.collect(props, NOW))
+    target = urlsplit(re.search(r"\[Agent Engineering\]\(([^)]+)\)", block).group(1))
+    assert parse_qs(target.query)["utm_campaign"] == ["agent_workshop"]
+
+
+def test_a_tag_only_refresh_cannot_change_the_copy_discount_destination_or_affiliate():
+    props = _props(
+        [_course(10, "research-to-production", "R2P", None, fmt="full_course")],
+        [_cohort(10, "2026-12-03T17:00:00Z")],
+    )
+    original = (
+        "[Course](https://maven.com/stefan-jansen/research-to-production?promoCode=R2P-OCT) "
+        "[Primer](https://ml4trading.io/primer/) [Book](https://amzn.to/4eigy2F)\n"
+    )
+    block = offerings.render_all(*offerings.collect(props, NOW))
+    refreshed = offerings.tag_readme_urls(original, block)
+    target = urlsplit(re.search(r"\[Course\]\(([^)]+)\)", refreshed).group(1))
+    assert parse_qs(target.query)["promoCode"] == ["R2P-OCT"]
+    assert parse_qs(target.query)["utm_campaign"] == ["r2p_20261203"]
+    assert "[Book](https://amzn.to/4eigy2F)" in refreshed
+    pattern = r"https://[^\s)]+"
+    assert re.sub(pattern, "URL", original) == re.sub(pattern, "URL", refreshed)
+    primer = urlsplit(re.search(r"\[Primer\]\(([^)]+)\)", refreshed).group(1))
+    assert primer.path == "/primer/"
+    assert parse_qs(primer.query)["utm_source"] == ["github"]
+
+
+def test_a_generated_free_lesson_has_its_native_campaign_and_stays_a_direct_signup_link():
+    props = _props([], [])
+    props["free_items"] = {
+        "items": [
+            {
+                "title": "Agents for research",
+                "slug": "166231",
+                "start_datetime": "2026-10-21T15:00:00Z",
+                "duration_minutes": 30,
+            }
+        ]
+    }
+    block = offerings.render_all(*offerings.collect(props, NOW))
+    target = urlsplit(re.search(r"\[Agents for research\]\(([^)]+)\)", block).group(1))
+    assert target.netloc == "maven.com"
+    assert target.path == "/p/166231"
+    assert parse_qs(target.query)["utm_campaign"] == ["agent_ll_20261021"]
+    assert parse_qs(target.query)["utm_content"] == ["readme_lesson_166231"]
+
+
+def test_research_series_links_to_the_series_while_members_are_upcoming():
+    props = _props([], [])
+    props["free_items"]["items"] = [
+        {
+            "slug": "4a6aef",
+            "title": "Build a Research Agent",
+            "start_datetime": "2026-11-12T16:00:00Z",
+        },
+        {"slug": "bb56cd", "title": "Open-Source Tools", "start_datetime": "2026-11-25T16:00:00Z"},
+    ]
+    now = datetime(2026, 11, 12, 20, tzinfo=UTC)
+    block = offerings.render_all(*offerings.collect(props, now))
+    target = urlsplit(re.search(r"https://maven.com/lls/4a6aef[^)]+", block).group())
+    assert parse_qs(target.query) == {
+        "utm_source": ["github"],
+        "utm_medium": ["readme"],
+        "utm_campaign": ["lesson_4a6aef"],
+        "utm_content": ["readme_lesson_4a6aef"],
+    }
+    assert "/p/4a6aef" not in block
+    assert "/p/bb56cd" in block
+    after = datetime(2026, 11, 25, 17, tzinfo=UTC)
+    assert "/lls/4a6aef" not in offerings.render_all(*offerings.collect(props, after))
+
+
+def test_december_trading_workshop_offer_keeps_tracking_inside_its_eastern_window():
+    props = _props(
+        [_course(1, "ml4t-ai-agents", "Trading workshop")],
+        [_cohort(1, "2026-12-12T15:00:00Z")],
+    )
+    before_cutoff = datetime(2026, 12, 12, 14, 59, tzinfo=UTC)
+    block = offerings.render_all(*offerings.collect(props, before_cutoff))
+    target = urlsplit(re.search(r"\[Trading workshop\]\(([^)]+)\)", block).group(1))
+    assert parse_qs(target.query) == {
+        "promoCode": ["ML4T-WS-50"],
+        "utm_source": ["github"],
+        "utm_medium": ["readme"],
+        "utm_campaign": ["trading_workshop_20261212"],
+        "utm_content": ["readme_offering_ml4t_ai_agents"],
+    }
+    before_start = datetime(2026, 11, 1, 3, 59, tzinfo=UTC)  # Oct 31, 23:59 Eastern
+    assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_start))
+    props["course_cohorts"] = [_cohort(1, "2027-01-23T15:00:00Z")]
+    assert "promoCode" not in offerings.render_all(*offerings.collect(props, before_cutoff))
+
+
+def test_hand_written_placement_tag_survives_a_refresh():
+    """Two links to one path are two placements, and the refresh must not merge them.
+
+    ``tag_readme_urls`` keyed its replacement on ``(hostname, path)`` alone and fell back
+    to a path-derived ``utm_content``, so a placement tag written by hand outside the
+    generated block was overwritten. Both README links to ``/primer/`` then reported as
+    ``readme_resources_primer`` and the edition-guidance clicks were counted under
+    Companion Resources.
+    """
+    text = (
+        "- [primers](https://ml4trading.io/primer/?utm_source=github&utm_medium=readme"
+        "&utm_campaign=ml4t_resources&utm_content=readme_reading_path) up top\n"
+        "- [primers](https://ml4trading.io/primer/) further down\n"
+    )
+    out = offerings.tag_readme_urls(text, "")
+
+    assert "utm_content=readme_reading_path" in out, (
+        "the hand-written placement tag was overwritten by the path-derived default"
+    )
+    assert "utm_content=readme_resources_primer" in out, (
+        "the untagged link should still receive the path-derived default"
+    )
+
+
+def _free(slug: str, title: str, start: str) -> dict:
+    return {"slug": slug, "title": title, "start_datetime": start, "duration_minutes": 60}
+
+
+def _free_props(items: list[dict]) -> dict:
+    return {
+        "courses": [],
+        "paid_workshop_courses": [],
+        "course_cohorts": [],
+        "free_items": {"items": items},
+    }
+
+
+def test_a_session_that_already_ran_is_advertised_for_its_recording():
+    """`collect` drops every past free item, so the README advertised none of them.
+
+    A past lesson page keeps taking registrations and sends the recording, which is
+    the signup route the README was throwing away: on 2026-12-02 the live payload
+    held two sessions that had run in the previous fortnight and the generated block
+    named neither.
+    """
+    props = _free_props(
+        [
+            _free("bb56cd", "Open-Source Tools for ML Trading Research", "2026-11-25T16:00:00Z"),
+            _free("71e502", "ML for Trading: From Data to AI Agents", "2026-12-23T16:00:00Z"),
+        ]
+    )
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    recent = offerings.recent_lessons(props, now)
+    assert [r["slug"] if "slug" in r else r["url"] for r in recent] == [
+        "https://maven.com/p/bb56cd"
+    ]
+    assert [lesson["title"] for lesson in offerings.collect(props, now)[0]] == [
+        "ML for Trading: From Data to AI Agents"
+    ]
+
+
+def test_an_old_session_is_not_advertised_and_the_newest_come_first():
+    """A session whose page sells a cohort that has since run is worse than silence."""
+    props = _free_props(
+        [
+            _free("aaaaaa", "Trading Research Workflow", "2026-01-05T16:00:00Z"),
+            _free("bbbbbb", "ML Trading Costs", "2026-11-04T16:00:00Z"),
+            _free("cccccc", "ML Trading Labels", "2026-11-18T16:00:00Z"),
+            _free("dddddd", "ML Trading Backtests", "2026-11-25T16:00:00Z"),
+            _free("eeeeee", "ML Trading Features", "2026-10-28T16:00:00Z"),
+        ]
+    )
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    recent = offerings.recent_lessons(props, now)
+    assert [r["url"].rsplit("/", 1)[-1] for r in recent] == ["dddddd", "cccccc", "bbbbbb"]
+    assert all("aaaaaa" not in r["url"] for r in recent), "a January session is stale copy"
+
+
+def test_the_lesson_series_is_excluded_from_the_recordings_line():
+    """`RESEARCH_SERIES_ID` is the series landing page, not a session with a recording."""
+    props = _free_props(
+        [_free(offerings.RESEARCH_SERIES_ID, "Build a Research Agent", "2026-11-20T16:00:00Z")]
+    )
+    assert offerings.recent_lessons(props, datetime(2026, 12, 2, tzinfo=UTC)) == []
+
+
+def test_a_recording_renders_with_its_date_alone_and_its_own_placement_tag():
+    """A past session's clock time says nothing, and a recording click is not a signup.
+
+    The placement tag has to differ from the live-session one, or the two kinds of
+    click land in the same `utm_content` bucket and neither can be read.
+    """
+    props = _free_props([_free("bb56cd", "ML Trading Research Tools", "2026-11-25T16:00:00Z")])
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    rendered = offerings.render_all([], [], [], offerings.recent_lessons(props, now))
+
+    assert "**Recent sessions**" in rendered
+    assert "(Nov 25)" in rendered
+    assert "11:00 AM ET" not in rendered
+    assert "utm_content=readme_recording_bb56cd" in rendered
+
+
+def test_a_theme_with_only_a_recording_still_renders_its_heading():
+    """The group filter dropped a theme whose only entry was a past session."""
+    props = _free_props([_free("bb56cd", "ML Trading Research Tools", "2026-11-25T16:00:00Z")])
+    now = datetime(2026, 12, 2, tzinfo=UTC)
+
+    rendered = offerings.render_all([], [], [], offerings.recent_lessons(props, now))
+
+    assert "### Machine Learning for Trading" in rendered
+    assert "Nothing is on the calendar" not in rendered

@@ -4,7 +4,7 @@
 A kept-registry case study has four pre-flight resolutions that can refuse a run: input
 artifact vintage, population hash, causal identity, and candidate sets.
 ``scripts/check_supersedes_literals.py`` covers the last three. This covers the first, which
-until now had no warning but the run itself stopping (ml4t/agent-workspace#1123).
+until now had no warning but the run itself stopping.
 
 ``_enforce_input_artifact_vintage`` refuses a run that would join a population fitted on a
 different vintage of the same input artifact. Regenerate a stage-03 or stage-04 artifact and
@@ -35,10 +35,10 @@ mapping the loader uses. Any other name is reported ``unresolved``.
 
 A training run whose spec records its inputs in a shape ``_input_artifact_shas`` does not
 read, reported ``unchecked`` per family. Nothing in the nine live registries is in that state
-as of ml4t/agent-workspace#1137: the rule reads all three recorded shapes now - ``artifacts``,
+any more: the rule reads all three recorded shapes - ``artifacts``,
 the ``deep_learning`` payload nested one level deeper at
 ``input_data_spec.input_data_spec.artifacts``, and the ``latent_factors`` ``files`` list of
-``{role, sha256}`` with a ``sha256:`` prefix (ml4t/agent-workspace#891). Before that widening
+``{role, sha256}`` with a ``sha256:`` prefix. Before that widening
 the two missed 119 runs, 77 sequence and 42 latent, which neither registration nor this
 script checked.
 
@@ -76,6 +76,7 @@ from case_studies.utils.registry.registration import (  # noqa: E402
     _registered_artifact_shas,
     input_artifact_vintage_conflicts,
 )
+from scripts.registry_store_root import registry_store_root  # noqa: E402
 from utils.artifact_specs import load_feature_spec, load_label_spec  # noqa: E402
 from utils.modeling import (
     _sha256_file,  # noqa: E402
@@ -107,7 +108,14 @@ class Finding:
 
 
 def _default_artifacts_root() -> Path:
-    return Path.home() / "ml4t" / "artifacts" / "case_studies"
+    """Derived from a resolved ``run_log``, never a fixed path.
+
+    This was a hardcoded ``~/ml4t/artifacts/case_studies`` until 2026-10-19, which the
+    2026-09-24 consolidation had deleted, so every run reported ``0 artifact/label pair(s)``
+    and exited zero whatever the registries held. :mod:`scripts.registry_store_root` has the
+    measurement and what it cost.
+    """
+    return registry_store_root(REPO_ROOT)
 
 
 def _relative(spec: dict | None, default: str) -> str:
