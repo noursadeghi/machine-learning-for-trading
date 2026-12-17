@@ -59,12 +59,12 @@ from utils.style import COLORS
 CASE_STUDY_ID = "etfs"
 LABELS: list[str] = []
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 PREVIEW_REDUCTIONS: dict = {}
 CONFIG_NAMES: list[str] = []
-POPULATION_NAME = ""
+POPULATION_NAME = "etfs-lstm-cpu-v1"
 SUPERSEDES_POPULATION: str = "live"
-DEVICE: str = ""
+DEVICE = "cpu"
 
 # %%
 study = open_study(

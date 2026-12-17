@@ -126,7 +126,7 @@ from utils.style import show_with_alt
 # them the canonical branch regenerates in place, which needs symlinks a CI checkout has not
 # got.
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 
 # %% [markdown]
 # The study is opened before any path or registry read. Under the preview tier, opening it

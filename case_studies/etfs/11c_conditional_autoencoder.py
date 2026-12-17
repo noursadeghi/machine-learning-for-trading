@@ -92,7 +92,7 @@ from utils.style import COLORS, show_plotly_with_alt
 # %% tags=["parameters"]
 LABELS: list[str] = []
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 PREVIEW_REDUCTIONS: dict = {}
 POPULATION_NAME = ""
 SUPERSEDES_POPULATION: str = ""

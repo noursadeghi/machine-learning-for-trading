@@ -68,7 +68,7 @@
 #
 # **Data**: run `python 06_strategy_definition/iran_tse_download.py` once from the repo
 # root. It writes `ML4T_DATA_PATH/iran/tse/daily.parquet` from `cdn.tsetmc.com`, for
-# the companies in `kitchen-sink/data/شرکت ها/companies.json`.
+# the companies in `kitchen-sink/data/Bourse/شرکت ها/companies.json`.
 #
 # **Caveat up front: survivorship bias.** The universe is today's listing; companies
 # that were delisted are missing. Survivors did better than the dead, so the levels

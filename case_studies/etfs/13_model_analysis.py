@@ -64,7 +64,7 @@ import polars as pl
 import yaml
 from plotly.subplots import make_subplots
 
-from case_studies.research import CausalResult, open_study, split_unpublished_members
+from case_studies.research import CausalResult, read_only_study, split_unpublished_members
 from case_studies.utils.latent_factors import load_fold_extras
 from case_studies.utils.model_analysis import (
     best_model_per_family_fast,
@@ -95,7 +95,6 @@ from case_studies.utils.notebook_render import (
 )
 from case_studies.utils.registry import load_prediction_index
 from case_studies.utils.warning_policy import apply_notebook_warning_policy
-from utils.paths import get_case_study_dir
 from utils.style import COLORS, show_plotly_with_alt, show_with_alt
 
 apply_notebook_warning_policy()
@@ -113,18 +112,21 @@ REGIME_WINDOW = 63
 # looks for exactly this pair. Without them the canonical
 # branch regenerates in place, which needs symlinks a CI checkout does not have.
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = ""  # empty = official release run_log (not .ml4t-etf-experiment)
 
 # %% [markdown]
-# The study is opened before anything resolves a path or reads the registry. Under the preview
-# tier, opening it activates a workspace and rewrites `ML4T_OUTPUT_DIR` process-wide, and every
-# later `get_case_study_dir` call resolves against that. A `CASE_DIR` or a metrics table built
-# first would point at the released registry while everything after it reads the preview one.
+# This notebook reads; it registers nothing. Use `read_only_study` (same pattern as
+# nasdaq100 `13_model_analysis`): `open_study` on canonical with no workspace calls
+# `Study.regenerate` and refuses unless `features`/`labels`/`run_log` are symlinks.
 
 # %%
-study = open_study(CASE_STUDY, execution_tier=EXECUTION_TIER, workspace=WORKSPACE or None)
-
-CASE_DIR = get_case_study_dir(CASE_STUDY)
+study = read_only_study(
+    CASE_STUDY,
+    workspace=WORKSPACE or None,
+    execution_tier=EXECUTION_TIER,
+    entry_point="13_model_analysis",
+)
+CASE_DIR = study.root
 
 with open(CASE_DIR / "config" / "setup.yaml") as f:
     setup = yaml.safe_load(f)

@@ -105,7 +105,7 @@ TOP_N_COMBOS = None
 # looks for exactly this pair. Without them the canonical
 # branch regenerates in place, which needs symlinks a CI checkout does not have.
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 
 # %% [markdown]
 # ## 1. What the overlays are applied to

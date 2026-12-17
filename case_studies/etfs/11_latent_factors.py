@@ -85,7 +85,7 @@ from utils.paths import REPO_ROOT
 
 # %% tags=["parameters"]
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 
 # %%
 study = open_study("etfs", execution_tier=EXECUTION_TIER, workspace=WORKSPACE or None)

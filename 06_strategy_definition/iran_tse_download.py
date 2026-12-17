@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download a daily price panel for the Tehran Stock Exchange (TSE + IFB) from TSETMC.
 
-Universe: the companies listed in ``kitchen-sink/data/شرکت ها/companies.json``
+Universe: the companies listed in ``kitchen-sink/data/Bourse/شرکت ها/companies.json``
 (bourse, farabourse and base market). The file is a *current* listing, so the panel
 carries survivorship bias: names delisted before the snapshot are missing.
 
@@ -35,7 +35,7 @@ import polars as pl
 URL = "https://cdn.tsetmc.com/api/ClosingPrice/GetClosingPriceDailyList/{ins}/0"
 HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 REPO_ROOT = Path(__file__).resolve().parents[1]
-COMPANIES = REPO_ROOT.parent / "data" / "شرکت ها" / "companies.json"
+COMPANIES = REPO_ROOT.parent / "data" / "Bourse" / "شرکت ها" / "companies.json"
 
 
 def default_out() -> Path:

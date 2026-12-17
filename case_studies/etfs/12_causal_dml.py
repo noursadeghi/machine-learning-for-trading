@@ -100,7 +100,7 @@ N_PLACEBO = 0
 # it left a reduced run writing into the case study's own artifacts, which is the production path.
 # WORKSPACE is the other half: a preview has nowhere else to write.
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 # Incrementing the causal runner's semantic version moves this notebook's causal identity, and
 # the registering write then refuses a second current identity for the same label. This names the
 # one to retire: the 126-block fit, whose refutation p was computed on raw placebo effects rather

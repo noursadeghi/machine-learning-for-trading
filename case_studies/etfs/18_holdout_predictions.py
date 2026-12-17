@@ -62,7 +62,7 @@ from utils.paths import get_case_study_dir
 # %% tags=["parameters"]
 CASE_STUDY_ID = "etfs"
 EXECUTION_TIER = "canonical"
-WORKSPACE: str = ""
+WORKSPACE = "/home/me2/projects/kitchen-sink/machine-learning-for-trading/.ml4t-etf-experiment"
 
 # %%
 study = open_study(CASE_STUDY_ID, execution_tier=EXECUTION_TIER, workspace=WORKSPACE or None)

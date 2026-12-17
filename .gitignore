@@ -270,3 +270,6 @@ case_studies/ch20_*/
 # none of it reader-facing. Two landed in #580 before this rule existed.
 .workspace/
 docker-compose.override.yml
+
+# Local ML4T experiment workspace (generated)
+.ml4t-etf-experiment/
