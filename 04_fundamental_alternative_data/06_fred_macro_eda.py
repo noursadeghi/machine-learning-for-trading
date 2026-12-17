@@ -63,6 +63,17 @@
 # - **Downstream**: [`07_macro_data_alignment`](07_macro_data_alignment.ipynb) (aligning these
 #   series to a trading calendar with release lags)
 # - **Related**: `08_financial_features/04_fundamentals_macro_calendar.py` (macro regime features)
+#
+# A macro series is stamped with the period it measures, not the day it was released, which is why
+# the fill decision at the end of this notebook matters. [Point-in-Time Data and Decision-Time
+# Correctness](https://ml4trading.io/primer/point-in-time-data-and-decision-time-correctness/)
+# separates those timestamps and states which one a model is allowed to read.
+#
+# [Vintage Macroeconomic Data and Release-Calendar
+# Alignment](https://ml4trading.io/primer/vintage-macroeconomic-data-and-release-calendar-alignment/)
+# covers the difference between an observation's reference period and its release date, and how
+# the FRED API's realtime parameters recover the estimates that were available together at a past
+# decision time.
 
 # %%
 """Macro Data Loading: FRED Economic Series - load and explore macroeconomic time series from FRED."""

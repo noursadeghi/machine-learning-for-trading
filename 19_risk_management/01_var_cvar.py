@@ -54,6 +54,21 @@
 # ## Prerequisites
 # - Familiarity with daily return series and rolling volatility estimates
 # - Comfort reading quantile-based loss metrics and backtest exception counts
+#
+# [Value at Risk, CVaR, and Expected Shortfall for Systematic
+# Strategies](https://ml4trading.io/primer/value-at-risk-cvar-and-expected-shortfall-for-systematic-strategies/)
+# covers both measures, the subadditivity result behind the diversification section, and how an
+# exception count is tested. [Tail Risk Estimation Under Finite
+# Samples](https://ml4trading.io/primer/tail-risk-estimation-under-finite-samples/) covers how
+# unstable a far quantile is at this sample size. [Forecast Evaluation with Noisy Volatility
+# Proxies](https://ml4trading.io/primer/forecast-evaluation-with-noisy-volatility-proxies/) covers
+# the asymmetric loss used to score the volatility forecasts, and why the target it scores against
+# is itself an estimate.
+#
+# [Drawdowns, Recovery, and Path-Dependent
+# Risk](https://ml4trading.io/primer/drawdowns-recovery-and-path-dependent-risk/) shows what a
+# quantile of the loss distribution cannot see: reordering the same returns leaves volatility
+# unchanged while moving maximum drawdown by a factor of four.
 
 # %%
 """Value at Risk and Conditional Value at Risk on real ETF returns."""
@@ -242,7 +257,11 @@ def cornish_fisher_var(returns: np.ndarray, confidence: float = 0.95) -> float:
 # ### Monte Carlo VaR
 #
 # Monte Carlo VaR estimates the loss threshold by simulating future paths from a fitted
-# Student-t distribution.
+# Student-t distribution. The returns are simple, so a path over `horizon` days compounds
+# multiplicatively, and a simple return cannot take wealth below zero. The fitted Student-t is
+# unbounded below and so admits draws that would, which is why the sampler checks its own draws
+# rather than compounding whatever it produced. `06_stress_testing` makes the same two
+# commitments over its multi-day horizon.
 
 
 # %%
@@ -253,11 +272,23 @@ def monte_carlo_var(
     horizon: int = 1,
     seed: int = SEED,
 ) -> float:
-    """Monte Carlo VaR by sampling from a fitted Student-t."""
+    """Monte Carlo VaR by sampling from a fitted Student-t.
+
+    The returns are simple, so a path compounds as $\\prod_t (1 + r_t) - 1$ rather than summing.
+    The two agree to rounding at `horizon=1` and diverge as the horizon grows.
+    """
     df, loc, scale = stats.t.fit(returns)
     rng = np.random.default_rng(seed)
     simulated = rng.standard_t(df, size=(n_simulations, horizon)) * scale + loc
-    cumulative = simulated.sum(axis=1)
+    support_violations = int((simulated <= -1).sum())
+    if support_violations:
+        raise ValueError(
+            f"Student-t sampled {support_violations} simple returns at or below -100%: "
+            f"a t fitted with df={df:.2f} puts mass below the floor on a simple return, so "
+            f"{n_simulations:,} paths of {horizon} days cannot all be compounded. Fit the "
+            f"distribution to log returns, or shorten the horizon."
+        )
+    cumulative = np.prod(1 + simulated, axis=1) - 1
     alpha = 1 - confidence
     return -np.percentile(cumulative, alpha * 100)
 
@@ -306,23 +337,34 @@ show_plotly_with_alt(
 # %% [markdown]
 # ## 3. Conditional Value at Risk (CVaR / Expected Shortfall)
 #
-# CVaR is the average loss conditional on a VaR breach. Unlike VaR, CVaR is subadditive
-# and provides full-tail information - both properties that make it the preferred
-# coherent risk measure when tail severity matters more than tail frequency.
+# CVaR, or expected shortfall, is the average loss over the worst $1-\alpha$ share of outcomes.
+# For a continuous distribution this equals the average loss conditional on a VaR breach.
+# Unlike VaR, CVaR is subadditive and provides full-tail information - both properties that
+# make it the preferred coherent risk measure when tail severity matters more than tail
+# frequency.
 
 # %% [markdown]
 # ### Historical CVaR
 #
-# Historical CVaR averages the realized losses that fall beyond the VaR threshold.
+# Historical CVaR averages the worst $(1-\alpha) \cdot n$ realized returns, giving the boundary
+# observation the fractional remainder when that count is not a whole number. Averaging every
+# return at or below the VaR quantile instead is not the same estimator once returns repeat: if
+# the quantile lands on a run of flat days, every one of those days enters the average, the
+# tail covers more than its $1-\alpha$ probability mass, and the result is no longer
+# subadditive.
 
 
 # %%
 def historical_cvar(returns: np.ndarray, confidence: float = 0.95) -> float:
-    """Historical CVaR (Expected Shortfall): $\\mathbb{E}[L \\mid L \\geq \\text{VaR}_\\alpha]$."""
-    alpha = 1 - confidence
-    var_q = np.percentile(returns, alpha * 100)
-    tail_losses = returns[returns <= var_q]
-    return -np.mean(tail_losses)
+    """Historical expected shortfall: the mean loss over the worst $1-\\alpha$ of the sample.
+
+    Each of the n observations carries probability 1/n. The worst floor(m) returns enter in
+    full and the next one with the fractional remainder of m = (1 - confidence) * n, so ties
+    at the VaR threshold cannot widen the tail beyond its stated probability mass.
+    """
+    m = (1 - confidence) * len(returns)
+    weights = np.clip(m - np.arange(len(returns)), 0, 1)
+    return -float(np.dot(np.sort(returns), weights) / m)
 
 
 # %% [markdown]
@@ -857,7 +899,7 @@ display(
 def drawdown_path(returns: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Return cumulative wealth, running peak, and drawdown (negative %) series."""
     wealth = np.cumprod(1 + returns)
-    peak = np.maximum.accumulate(wealth)
+    peak = np.maximum.accumulate(np.r_[1.0, wealth])[1:]
     dd = wealth / peak - 1
     return wealth, peak, dd
 
@@ -865,7 +907,13 @@ def drawdown_path(returns: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarr
 wealth, peak, drawdown = drawdown_path(returns)
 max_dd = float(drawdown.min())
 max_dd_idx = int(drawdown.argmin())
-peak_idx = int(np.argmax(wealth[: max_dd_idx + 1]))
+# Index -1 denotes the price observation before the first return.
+peak_idx = int(np.argmax(np.r_[1.0, wealth[: max_dd_idx + 1]])) - 1
+peak_date = (
+    etf_panel.filter(pl.col("symbol") == SYMBOL)["timestamp"].min()
+    if peak_idx == -1
+    else dates[peak_idx]
+)
 recovery_offset = np.where(wealth[max_dd_idx:] >= peak[max_dd_idx])[0]
 recovery_idx = int(max_dd_idx + recovery_offset[0]) if recovery_offset.size else None
 
@@ -882,7 +930,7 @@ drawdown_summary = pl.DataFrame(
         "value": [
             f"{max_dd * 100:.2f}%",
             str(pd.Timestamp(dates[max_dd_idx]).date()),
-            str(pd.Timestamp(dates[peak_idx]).date()),
+            str(pd.Timestamp(peak_date).date()),
             str(pd.Timestamp(dates[recovery_idx]).date())
             if recovery_idx is not None
             else "not recovered in sample",

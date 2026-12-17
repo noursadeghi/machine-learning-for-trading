@@ -13,6 +13,7 @@ nothing here may import from ``conftest`` or from pytest.
 from __future__ import annotations
 
 import hashlib
+import shutil
 import sqlite3
 from collections.abc import Iterable
 from pathlib import Path
@@ -78,8 +79,8 @@ def pinned_input_shas(spec_json: str | dict | None) -> dict[str, str]:
 
     Delegates to ``case_studies.utils.registry.registration._input_artifact_shas`` rather
     than restating it. It used to restate it, and the two then had to be widened together
-    when the guard learned the ``deep_learning`` and ``latent_factors`` shapes
-    (ml4t/agent-workspace#1137); a mirror that has to be edited in step with its subject is
+    when the guard learned the ``deep_learning`` and ``latent_factors`` shapes;
+    a mirror that has to be edited in step with its subject is
     a mirror that will eventually not be. What this module must not do is import from
     ``conftest`` or pytest - ``generate_intermediates.py`` runs it standalone - and
     ``registration`` is neither, so the import is inside the function only to keep module
@@ -188,7 +189,7 @@ def prune_stale_training_runs(case_dir: Path) -> dict:
     then stages 01-05 have rewritten ``features/`` and ``labels/``, so a row pinning an
     older vintage is describing a population the fixture no longer holds - and the
     vintage guard in ``register_training_run`` refuses to let the run about to start
-    join it (ml4t/agent-workspace#1082). Declaring an artifact supersession is the wrong
+    join it. Declaring an artifact supersession is the wrong
     override: it would record that the fixture's reduced file deliberately replaces the
     production one inside one continuing population, and the two were never in the same
     population.
@@ -202,17 +203,70 @@ def prune_stale_training_runs(case_dir: Path) -> dict:
     db = sqlite3.connect(str(db_path))
     try:
         stale = stale_training_runs(db, case_dir)
-        if not stale:
-            return {"training_runs_pruned": 0}
-        deleted = delete_training_runs(db, set(stale))
+        deleted = delete_training_runs(db, set(stale)) if stale else {}
     finally:
         db.close()
+    removed = remove_unaddressed_run_dirs(case_dir)
+    if not stale:
+        return {"training_runs_pruned": 0, "run_dirs_removed": removed}
     example_hash = sorted(stale)[0]
     return {
         "training_runs_pruned": len(stale),
         "deleted": deleted,
+        "run_dirs_removed": removed,
         "example": {"training_hash": example_hash, "absent_pins": stale[example_hash]},
     }
+
+
+#: Each ``run_log`` subdirectory whose entries are named by a registry hash, with the
+#: table and column that address them.
+_RUN_DIRS: tuple[tuple[str, str, str], ...] = (
+    ("training", "training_runs", "training_hash"),
+    ("predictions", "prediction_sets", "prediction_hash"),
+    ("backtest", "backtest_runs", "backtest_hash"),
+)
+
+
+def unaddressed_run_dirs(case_dir: Path) -> dict[str, list[str]]:
+    """The ``run_log`` artifact directories no registry row names, per subdirectory.
+
+    A pruned row leaves its directory behind, and ``register_training_run`` refuses to
+    register a spec whose hash already has a ``spec.json`` on disk with other contents,
+    so the next generation stops at its first registering stage on an artifact nothing
+    can reach. Returns ``{}`` when the case study has no registry.
+    """
+    db_path = case_dir / "run_log" / "registry.db"
+    if not db_path.is_file():
+        return {}
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        tables = _existing_tables(db)
+        unaddressed: dict[str, list[str]] = {}
+        for subdir, table, column in _RUN_DIRS:
+            root = case_dir / "run_log" / subdir
+            if not root.is_dir():
+                continue
+            named = (
+                {str(row[0]) for row in db.execute(f"SELECT {column} FROM {table}")}
+                if table in tables
+                else set()
+            )
+            orphans = sorted(e.name for e in root.iterdir() if e.is_dir() and e.name not in named)
+            if orphans:
+                unaddressed[subdir] = orphans
+        return unaddressed
+    finally:
+        db.close()
+
+
+def remove_unaddressed_run_dirs(case_dir: Path) -> dict[str, int]:
+    """Delete the directories :func:`unaddressed_run_dirs` finds; the count per subdir."""
+    removed: dict[str, int] = {}
+    for subdir, names in unaddressed_run_dirs(case_dir).items():
+        for name in names:
+            shutil.rmtree(case_dir / "run_log" / subdir / name)
+        removed[subdir] = len(names)
+    return removed
 
 
 #: The tables a prediction set carries with it. Ordered parent first so a re-insert
@@ -236,7 +290,7 @@ def capture_backed_prediction_rows(db_path: Path, case_dir: Path) -> dict:
     A re-sample rewrites the registry from production and leaves ``run_log/predictions/``
     alone, so every artifact a generation wrote loses the row that named it: 6 directories
     on etfs, 10 on fx_pairs, 39 on sp500_equity_option_analytics, all addressable by
-    nothing afterwards (ml4t/agent-workspace#1081). Captured before the rewrite and put
+    nothing afterwards. Captured before the rewrite and put
     back after, these rows keep the fixture's own artifacts reachable.
 
     Returns ``{table: (columns, rows)}``, empty when there is no registry yet.
@@ -368,8 +422,8 @@ def prediction_panels(case_dir: Path) -> dict:
     over 8 symbols storing the target as ``Float32``, and three ``linear`` ones over 56
     storing it as ``Float64``. They share 5,212 of 16,744 keys and disagree on the
     realized target by 2.6e-08 there, which is 260x the 1e-10 that
-    ``14_latent_factors/09_case_study_insights::paired_daily_ic`` rejects a pair at
-    (ml4t/agent-workspace#288). Which one a notebook lands on is decided by registry
+    ``14_latent_factors/09_case_study_insights::paired_daily_ic`` rejects a pair at.
+    Which one a notebook lands on is decided by registry
     metrics, so this returns the panels and what separates them rather than a verdict.
 
     Returns ``{(split, label): {"panels": [...], "cross_panel_target_gap": float|None}}``
@@ -499,8 +553,7 @@ def unbacktested_populations(case_dir: Path) -> list[dict]:
     gives that read nothing, and before public #849 the first thing to touch the empty
     frame was a division. That is how it arrived: a stage-08 regeneration created two
     populations over 30 fresh prediction sets while every backtest in the fixture
-    referenced predictions from two weeks earlier, and the next CI run divided by zero
-    (ml4t/agent-workspace#1086).
+    referenced predictions from two weeks earlier, and the next CI run divided by zero.
 
     Generation cannot avoid it - the model stages declare a population and the backtest
     stages are numbers 14 and up, which `--through-stage 8` never reaches - so what a

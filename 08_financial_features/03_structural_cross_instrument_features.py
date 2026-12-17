@@ -45,6 +45,20 @@
 # ## Data Policy
 #
 # All examples use **real data**: CME futures, ETFs, and S&P 500 options.
+#
+# [Carry, Basis, and Roll Yield Across Futures and
+# Perpetuals](https://ml4trading.io/primer/carry-basis-and-roll-yield-across-futures-and-perpetuals/)
+# covers Part 1 in detail - how roll yield is annualized, what curve slope and curvature add, and
+# the misalignment failures that corrupt a carry feature. For Part 3, [Volatility: Realized,
+# Implied, and Why It
+# Clusters](https://ml4trading.io/primer/volatility-realized-implied-and-why-it-clusters/)
+# explains implied volatility as a risk-neutral expectation and the variance risk premium computed
+# from it.
+#
+# [Residualization, Peer Sets, and Relative-Value
+# Features](https://ml4trading.io/primer/residualization-peer-sets-and-relative-value-features/)
+# covers how to strip the variation a group of instruments shares before reading what is left as a
+# relative-value signal, and how the peer set's definition decides what the residual means.
 
 # %%
 """Structural and Cross-Instrument Features: carry, cross-asset, and options-implied families."""
@@ -88,9 +102,11 @@ def ensure_df(df: pl.DataFrame | pl.LazyFrame) -> pl.DataFrame:
 # Carry features encode **risk compensation**: the return from holding a position
 # absent price change. Roll yield from futures is the canonical example.
 #
-# Key formula:
+# Key formula, for the two listed contracts with the earliest expiries:
 #
-# $$\text{carry}_{t,c} = \frac{F_{t,c}^{\text{near}} - F_{t,c}^{\text{far}}}{F_{t,c}^{\text{near}}} \times \frac{365}{\Delta T}$$
+# $$\text{carry}_{t,c} = \ln\frac{F_{t,c}^{\text{near}}}{F_{t,c}^{\text{far}}} \times \frac{12}{M_{t,c}}$$
+#
+# where $M_{t,c}$ is the number of months between the two contract months.
 #
 # - Positive carry (backwardation): near > far, so a holder earns by rolling
 # - Negative carry (contango): near < far, so a holder pays to roll
@@ -100,6 +116,7 @@ def ensure_df(df: pl.DataFrame | pl.LazyFrame) -> pl.DataFrame:
 
 # %%
 from data import load_cme_futures
+from data.futures.contracts import annualized_carry, expiry_ordered_curve
 
 # Focus on 4 liquid products spanning asset classes
 PRODUCTS = ["ES", "CL", "GC", "ZN"]
@@ -112,55 +129,38 @@ if FUTURES_START_DATE:
     )
 
 print(f"Futures: {len(futures):,} rows")
-print(f"Products: {futures['product'].unique().to_list()}")
+print(f"Products: {futures['product'].unique().sort().to_list()}")
 print(f"Tenors: {futures['tenor'].unique().sort().to_list()}")
 print(f"Date range: {futures['session_date'].min()} to {futures['session_date'].max()}")
 
 # %% [markdown]
 # ## Roll Yield (Manual Implementation)
 #
-# Roll yield is the annualized price difference between near and far contracts.
-# We pivot tenors to compute the spread.
+# Roll yield is the annualized log price ratio of the near and far contracts. The panel's
+# `tenor` column ranks each session's contracts by volume, and in the days before an expiry
+# the expiring contract can still trade while the next one has already taken the volume, so
+# tenor 1 can expire before tenor 0. Ordering the contracts by `contract_month` gives the
+# curve.
 
 
 # %%
 def compute_roll_yield(df: pl.DataFrame) -> pl.DataFrame:
+    """Annualized roll yield between the two contracts with the earliest expiries.
+
+    Reads ``raw_close`` rather than the adjusted series. Term structure is a ratio of
+    contemporaneous contract *levels*, and the ratio-adjusted series bakes each tenor's
+    accumulated roll history into its level, which is not the curve.
     """
-    Compute annualized roll yield from tenor 0 (front) and tenor 1 (deferred).
-
-    Roll yield = (F_near - F_far) / F_near * (365 / DeltaT)
-
-    We approximate DeltaT ≈ 30 days (typical monthly roll).
-
-    Reads ``raw_close`` rather than the adjusted series. Term structure is a spread
-    between contemporaneous tenor *levels*, and the ratio-adjusted series bakes each
-    tenor's accumulated roll history into its level, which is not the curve.
-    """
-    front = df.filter(pl.col("tenor") == 0).select(
-        ["session_date", "product", pl.col("raw_close").alias("close_front")]
+    curve = expiry_ordered_curve(df, time_col="session_date", points=2)
+    return (
+        curve.with_columns(
+            annualized_carry(pl.col("f0"), pl.col("f1"), pl.col("m0"), pl.col("m1")).alias(
+                "roll_yield_ann"
+            )
+        )
+        .drop_nulls("roll_yield_ann")
+        .sort(["product", "session_date"])
     )
-    deferred = df.filter(pl.col("tenor") == 1).select(
-        ["session_date", "product", pl.col("raw_close").alias("close_deferred")]
-    )
-
-    # Join and compute carry
-    carry = front.join(deferred, on=["session_date", "product"], how="inner")
-    carry = carry.with_columns(
-        [
-            # Raw roll yield
-            ((pl.col("close_front") - pl.col("close_deferred")) / pl.col("close_front")).alias(
-                "roll_yield_raw"
-            ),
-            # Annualized (assuming ~30 day roll period)
-            (
-                (pl.col("close_front") - pl.col("close_deferred"))
-                / pl.col("close_front")
-                * (365 / 30)
-            ).alias("roll_yield_ann"),
-        ]
-    )
-
-    return carry.sort(["product", "session_date"])
 
 
 carry_df = compute_roll_yield(futures)
@@ -175,7 +175,7 @@ for product in PRODUCTS:
 # %% [markdown]
 # ## Term Structure Slope and Curvature
 #
-# With three tenors we can also extract slope and curvature:
+# With the three nearest expiries we can also extract slope and curvature:
 #
 # - **Slope**: $(F_0 - F_2) / F_0$, the overall term structure direction
 # - **Curvature**: $F_0 - 2 \cdot F_1 + F_2$, the butterfly shape
@@ -183,28 +183,14 @@ for product in PRODUCTS:
 
 # %%
 def compute_term_structure_features(df: pl.DataFrame) -> pl.DataFrame:
-    """Compute slope and curvature from 3-tenor term structure."""
-    # Contemporaneous tenor levels → raw_close (see compute_roll_yield note).
-    t0 = df.filter(pl.col("tenor") == 0).select(
-        ["session_date", "product", pl.col("raw_close").alias("c0")]
-    )
-    t1 = df.filter(pl.col("tenor") == 1).select(
-        ["session_date", "product", pl.col("raw_close").alias("c1")]
-    )
-    t2 = df.filter(pl.col("tenor") == 2).select(
-        ["session_date", "product", pl.col("raw_close").alias("c2")]
-    )
-
-    ts = t0.join(t1, on=["session_date", "product"], how="inner").join(
-        t2, on=["session_date", "product"], how="inner"
-    )
-
+    """Compute slope and curvature from the three nearest expiries (raw_close levels)."""
+    ts = expiry_ordered_curve(df, time_col="session_date", points=3).drop_nulls("f2")
     return ts.with_columns(
         [
             # Slope: normalized front-back spread
-            ((pl.col("c0") - pl.col("c2")) / pl.col("c0")).alias("ts_slope"),
+            ((pl.col("f0") - pl.col("f2")) / pl.col("f0")).alias("ts_slope"),
             # Curvature: butterfly (positive = humped)
-            (pl.col("c0") - 2 * pl.col("c1") + pl.col("c2")).alias("ts_curvature"),
+            (pl.col("f0") - 2 * pl.col("f1") + pl.col("f2")).alias("ts_curvature"),
         ]
     )
 
@@ -258,15 +244,14 @@ show_plotly_with_alt(
         "A two-by-two grid of annualized roll yield, one panel per product, over roughly "
         "fifteen years to the mid-2020s, each drawn against a dashed zero line. Each panel "
         "has its own vertical scale and they differ greatly, so only the position relative "
-        "to zero is comparable between panels. ES oscillates tightly above zero for the "
-        "first stretch, sits near zero in the late 2010s, spikes upward around 2020 and "
-        "then settles into a sustained band below zero for the final years. CL is close to "
-        "zero for most of the span apart from dips below it in the mid-2010s and one "
-        "isolated plunge in 2020 that reaches far beyond anything else in the grid and "
-        "sets that panel's scale on its own. GC hugs zero early, then swings increasingly "
-        "far below it from the early 2020s with tall recoveries above zero in between. ZN "
-        "crosses zero rapidly and symmetrically across the whole span, with its widest "
-        "swings in the mid-2010s and a visibly calmer stretch after 2020."
+        "to zero is comparable between panels. ES sits a little above zero until about "
+        "2017, just below it through the late 2010s, spikes upward in 2020 and from 2022 "
+        "settles into a sustained band below zero. CL is close to zero for most of the "
+        "span apart from dips below it in the mid-2010s and one isolated plunge in 2020 "
+        "that reaches far beyond anything else in the grid and sets that panel's scale on "
+        "its own. GC stays below zero for the whole span, close to it in the early years "
+        "and at its deepest from 2023. ZN is above zero for most of the 2010s, highest in "
+        "the early years, and spends stretches around 2019 and in 2023 and 2024 just below zero."
     ),
 )
 
@@ -324,7 +309,7 @@ print(backwardation)
 import matplotlib.pyplot as plt
 
 # Load all products for the cross-section
-all_futures = ensure_df(load_cme_futures(tenors=[0, 1]))
+all_futures = ensure_df(load_cme_futures(tenors=[0, 1, 2]))
 
 # Compute roll yield for all products
 all_carry = compute_roll_yield(all_futures)
@@ -370,6 +355,9 @@ SECTORS = {
     "LC": "Agriculture",
     "LH": "Agriculture",
     "FC": "Agriculture",
+    "LE": "Agriculture",
+    "HE": "Agriculture",
+    "GF": "Agriculture",
     "ES": "Financials",
     "NQ": "Financials",
     "YM": "Financials",
@@ -485,6 +473,13 @@ print(f"Cross-asset universe: {ca_etfs['symbol'].n_unique()} assets, {len(ca_etf
 # Rolling beta measures time-varying sensitivity to the market factor:
 #
 # $$\beta_{t,a} = \frac{\text{Cov}(r_a, r_m)_t}{\text{Var}(r_m)_t}$$
+#
+# The panel stacks eight ETFs in one frame, so the rolling window has to restart for each
+# one: computed over the stacked rows, the first windows of every ETF after the first would
+# reach back into the previous ETF's returns. `.over("symbol")` restarts it, after an
+# explicit sort, because a join does not promise to keep its input's row order. The window
+# reports a beta only once it holds all 63 sessions, so `beta_63d` always means what its
+# name says.
 
 # %%
 from ml4t.engineer.features.cross_asset import beta_to_market
@@ -498,11 +493,11 @@ spy_ret = ca_returns.filter(pl.col("symbol") == "SPY").select(
 )
 
 # Join market returns to all ETFs
-ca_with_market = ca_returns.join(spy_ret, on="timestamp", how="inner")
+ca_with_market = ca_returns.join(spy_ret, on="timestamp", how="inner").sort(["symbol", "timestamp"])
 
-# Rolling 63-day beta
+# Rolling 63-day beta, one window per ETF
 beta_df = ca_with_market.with_columns(
-    beta_to_market("ret", "market_ret", window=63).alias("beta_63d")
+    beta_to_market("ret", "market_ret", window=63, min_periods=63).over("symbol").alias("beta_63d")
 )
 
 # Show latest cross-section

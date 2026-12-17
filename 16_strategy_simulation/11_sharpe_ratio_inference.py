@@ -68,6 +68,14 @@
 # - López de Prado et al. (2025). "How to Use the Sharpe Ratio". ADIA Lab.
 # - Bailey & López de Prado (2014). "The Deflated Sharpe Ratio".
 # - Lo (2002). "The Statistics of Sharpe Ratios".
+#
+# [Sharpe Ratio: Definition, Annualization, and Estimation
+# Noise](https://ml4trading.io/primer/sharpe-ratio-definition-annualization-and-estimation-noise/)
+# derives the sampling distribution this notebook builds intervals from, and when the
+# square-root-of-time scaling is legitimate. [Sharpe Ratio Under Autocorrelation and Non-Normal
+# Returns](https://ml4trading.io/primer/sharpe-ratio-under-autocorrelation-and-non-normal-returns/)
+# covers the three complications the second half addresses - skewness, kurtosis and serial
+# dependence - including the Lo correction and the effective sample size behind it.
 
 # %% [markdown]
 # ## Setup
@@ -1161,12 +1169,15 @@ pl.DataFrame(
 strategy_arrays = [strategy_returns[name].values for name in strategy_returns]
 dsr_result = lib_dsr(strategy_arrays, frequency="daily")
 
+# The library returns the expected maximum and the deflated Sharpe per period; annualize
+# them to compare with the best Sharpe.
+annualizer = np.sqrt(252)
 print("=== Library DSR: 30 Simulated Strategies ===")
-print(f"  Best Sharpe (annualized): {dsr_result.sharpe_ratio_annualized:.3f}")
-print(f"  DSR probability:          {dsr_result.probability:.1%}")
-print(f"  Expected max from noise:  {dsr_result.expected_max_sharpe:.4f}")
-print(f"  Deflated Sharpe:          {dsr_result.deflated_sharpe:.4f}")
-print(f"  Significant (95%):        {dsr_result.is_significant}")
+print(f"  Best Sharpe (annualized):             {dsr_result.sharpe_ratio_annualized:.3f}")
+print(f"  DSR probability:                      {dsr_result.probability:.1%}")
+print(f"  Expected max from noise (annualized): {dsr_result.expected_max_sharpe * annualizer:.3f}")
+print(f"  Deflated Sharpe (annualized):         {dsr_result.deflated_sharpe * annualizer:.3f}")
+print(f"  Significant (95%):                    {dsr_result.is_significant}")
 
 # %%
 # --- MinTRL via library ---

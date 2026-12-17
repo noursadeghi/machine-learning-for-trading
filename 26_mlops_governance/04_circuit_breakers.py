@@ -41,6 +41,11 @@
 # (weekly drawdown, position size, sector, volatility, spread, intraday move); each of them is
 # the same state machine with a different condition, which is the reason the state machine is
 # separated out first.
+#
+# [Drift Detection and Trigger
+# Design](https://ml4trading.io/primer/drift-detection-and-trigger-design/) covers the design
+# questions a halt rule shares with a drift trigger: where the limit goes, how long a condition
+# must persist before it fires, and what has to be true before the system is allowed to resume.
 
 # %%
 """Circuit Breakers for Trading Systems: a shared halt state machine with four independent rules."""
@@ -141,6 +146,14 @@ set_global_seeds(SEED)
 # operation into whatever tripped it and stay there until the condition tripped it again; one
 # that only closed on manual intervention would need a person awake. This one resumes, and the
 # very next observation can revoke it.
+#
+# The trial is paid for with exposure: a half-open breaker permits trading until the next
+# observation, before its own condition has been checked again, so anything the other breakers
+# allow is live in that interval. A signal known before the outcome, as the latency the latency
+# breaker below reads is, can therefore be required before the trial starts, so that the
+# timeout becomes necessary but no longer sufficient. A wrong precondition costs only another
+# timeout spent flat, which is why a noisier signal can gate entry into the trial but should
+# not decide a trip.
 
 
 # %%
