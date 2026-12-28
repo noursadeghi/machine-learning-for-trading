@@ -90,10 +90,12 @@ universe:
   #
   # The rule is a guard, not a filter: it does not edit `excluded_sessions`. On
   # the 2026-12-27 panel it flags three development sessions - 2020-02-28 (0.348),
-  # 2014-09-23 (0.232) and 2014-09-26 (0.478, a decision Friday) - of which only
-  # the first is declared above. Whether to exclude the two September 2014 dates,
-  # shift those weeks to the Thursday, or keep them is an open decision; changing
-  # the list changes every downstream artifact hash.
+  # 2014-09-23 (0.232) and 2014-09-26 (0.478, a decision Friday) - and all three
+  # are declared above. 2014-06-13 is declared but not flagged, because the
+  # breadth floor is what catches it. The rule compares each session against
+  # full-sample medians, so it is a retrospective diagnostic; the prior-only
+  # view is `case_studies/utils/cme_sessions.py`. Changing the declared list
+  # changes every downstream artifact hash.
   completeness:
     min_coverage: 0.5
     min_products: 15
