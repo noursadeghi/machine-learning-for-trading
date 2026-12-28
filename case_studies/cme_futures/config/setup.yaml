@@ -42,18 +42,62 @@ universe:
       - HE   # Lean Hogs
       - GF   # Feeder Cattle
   n_products: 30
-  # Two sessions where one clearing venue's settlement file is absent. On each, the
-  # missing products are missing at every tenor, and the two missing sets partition the
-  # universe exactly: 2020-02-28 carries no CBOT, NYMEX or COMEX product (YM, the four
-  # treasuries, five grains, four energy, four metals) and 2014-06-13 carries no CME
-  # product (three equity index, six currencies, three livestock). Neighbouring sessions
-  # trade normally, so this is a missing file rather than a thin market. Eleven of the
-  # levels in stage 03 are carried as a percentile within the decision date, and a
-  # percentile taken over one venue's products is not comparable with one taken over
-  # thirty, so both dates are dropped rather than ranked against a partial universe.
+  # Sessions dropped rather than ranked against a partial or short universe. Eleven
+  # of the levels in stage 03 are carried as a percentile within the decision date,
+  # and a percentile taken over part of the universe, or over bars built from part
+  # of the session, is not comparable with one taken over thirty whole sessions.
+  #
+  # Two distinct failures are listed here, and they look nothing alike.
+  #
+  # A clearing venue's settlement file is absent, so products disappear at every
+  # tenor at once while the survivors are complete:
+  #   2014-06-13  no CME product - three equity index, six currencies, three
+  #               livestock; 18 of 30 products remain, which is below the breadth
+  #               floor of 20 and is what flags it.
+  #
+  # Every product is quoted and the bars behind them are built from a fraction of
+  # the session's hours. Breadth cannot see this; `universe.completeness` below is
+  # what flags it, by median product coverage against the same calendar class:
+  #   2020-02-28  median coverage 0.348 - front-month grains carry 6 hourly bars
+  #               against their usual 19, and all 30 products are present. The
+  #               neighbouring Fridays read 1.000.
+  #   2014-09-23  median coverage 0.232 - 20 products quoted, every one thin.
+  #   2014-09-26  median coverage 0.478 - 29 products quoted, 16 thin, and it is a
+  #               decision Friday, so the week's ranking would be taken on it.
+  #
+  # Added 2026-12-28 on Reza's decision, after Codex confirmed the 2020-02-28 hour
+  # collapse and a panel audit found the September 2014 pair. This changes every
+  # downstream artifact hash for this case study.
+  #
+  # NOT excluded, and still open: 2014-09-24 and 2014-09-25 carry only 10 of 30
+  # products. The ten present are complete, so completeness reads 1.000 and the
+  # 15-product floor skips them, and they are not decision dates, so breadth never
+  # judges them. They remain in the panel that labels and features are built from.
   excluded_sessions:
     - 2020-02-28
     - 2014-06-13
+    - 2014-09-23
+    - 2014-09-26
+
+  # Session completeness. A daily bar can exist and still be built from a fraction
+  # of its session's hours: on 2020-02-28 all 30 products are quoted and the
+  # front-month grains carry 6 hourly bars against their usual 19, which is why
+  # the breadth check above passes it. `case_studies/utils/session_quality.py`
+  # measures each session against peers of its own calendar class and against the
+  # product's own normal session length, since those differ by sector (near-24h
+  # ~23 bars, grains ~19, livestock ~6). A session fails when its median product
+  # coverage falls below `min_coverage` and at least `min_products` are quoted.
+  #
+  # The rule is a guard, not a filter: it does not edit `excluded_sessions`. On
+  # the 2026-12-27 panel it flags three development sessions - 2020-02-28 (0.348),
+  # 2014-09-23 (0.232) and 2014-09-26 (0.478, a decision Friday) - of which only
+  # the first is declared above. Whether to exclude the two September 2014 dates,
+  # shift those weeks to the Thursday, or keep them is an open decision; changing
+  # the list changes every downstream artifact hash.
+  completeness:
+    min_coverage: 0.5
+    min_products: 15
+    calendar: CMES
 
 decision:
   cadence: weekly_friday_close
