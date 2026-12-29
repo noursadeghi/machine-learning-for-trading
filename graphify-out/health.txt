@@ -1,0 +1,41 @@
+[graphify] MultiDiGraph edge-collapse diagnostic
+input: <in-memory>
+input_stage: provided JSON (normal graph.json is post-build)
+effective_directed: <direct-call>
+nodes: 883
+unverified_code_nodes: 0
+raw_edges: 2348
+valid_candidate_edges: 1898
+missing_endpoint_edges: 0
+dangling_endpoint_edges: 450
+external_reference_edges: 0
+self_loop_edges: 1
+exact_duplicate_edges: 0
+directed_unique_endpoint_pairs: 1804
+directed_same_endpoint_collapsed_edges: 94
+undirected_unique_endpoint_pairs: 1803
+undirected_same_endpoint_collapsed_edges: 95
+same_endpoint_group_count: 91
+relation_variant_groups: 26
+source_file_variant_groups: 0
+source_location_variant_groups: 2
+context_variant_groups: 65
+post_build_graph_type: Graph
+post_build_edges: 2244
+producer_suppression_sites: 12
+producer_suppression_examples:
+  - L1887 seen_ids arity=unknown
+  - L2582 seen_ids arity=unknown
+  - L2584 seen_doc_refs arity=unknown
+  - L3251 seen_ids arity=unknown
+  - L3398 seen_ids arity=unknown
+  - L4812 seen_keys arity=unknown
+  - L4998 seen_keys arity=unknown
+  - L9409 seen_ids arity=unknown
+examples:
+  - case_studies_cme_futures_04_model_based_features_hmm_apply -> case_studies_cme_futures_04_model_based_features_py_ndarray edges=3 relations=['references'] locations=['L1342'] contexts=['generic_arg', 'parameter_type', 'return_type']
+  - case_studies_cme_futures_04_model_based_features_smoothed_apply -> case_studies_cme_futures_04_model_based_features_py_ndarray edges=3 relations=['references'] locations=['L1518'] contexts=['generic_arg', 'parameter_type', 'return_type']
+  - utils_modeling_prepare_single_fold -> utils_modeling_prepare_single_fold_cast edges=3 relations=['calls', 'contains'] locations=['L2130', 'L2135', 'L2145'] contexts=['', 'call']
+  - case_studies_cme_futures_02_labels_forward_return -> case_studies_cme_futures_02_labels_py_dataframe edges=2 relations=['references'] locations=['L277'] contexts=['parameter_type', 'return_type']
+  - case_studies_cme_futures_03_financial_features_term_structure -> case_studies_cme_futures_03_financial_features_py_dataframe edges=2 relations=['references'] locations=['L289'] contexts=['parameter_type', 'return_type']
+note: normal graph.json is post-build; raw producer loss must be measured earlier.

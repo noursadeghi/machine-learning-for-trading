@@ -1,0 +1,14 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-29T17:42:10.085109+00:00",
+      "input_tokens": null,
+      "output_tokens": null,
+      "files": 34,
+      "semantic_agents": 1
+    }
+  ],
+  "total_input_tokens": null,
+  "total_output_tokens": null,
+  "status": "unavailable: agent tool exposes no actual usage"
+}

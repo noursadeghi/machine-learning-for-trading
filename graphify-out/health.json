@@ -1,0 +1,201 @@
+{
+  "node_count": 883,
+  "unverified_node_count": 0,
+  "raw_edge_count": 2348,
+  "non_object_edges": 0,
+  "missing_endpoint_edges": 0,
+  "dangling_endpoint_edges": 450,
+  "external_reference_edges": 0,
+  "self_loop_edges": 1,
+  "valid_candidate_edges": 1898,
+  "exact_duplicate_edges": 0,
+  "directed_unique_endpoint_pairs": 1804,
+  "directed_same_endpoint_collapsed_edges": 94,
+  "undirected_unique_endpoint_pairs": 1803,
+  "undirected_same_endpoint_collapsed_edges": 95,
+  "same_endpoint_group_count": 91,
+  "relation_variant_groups": 26,
+  "source_file_variant_groups": 0,
+  "source_location_variant_groups": 2,
+  "context_variant_groups": 65,
+  "post_build_graph_type": "Graph",
+  "post_build_node_count": 966,
+  "post_build_edge_count": 2244,
+  "post_build_error": "",
+  "producer_suppression": {
+    "path": "/home/me2/.local/lib/python3.15/site-packages/graphify/extract.py",
+    "total_sites": 12,
+    "sites": [
+      {
+        "line": 1887,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2582,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2584,
+        "name": "seen_doc_refs",
+        "tuple_arity": 0,
+        "sample": "seen_doc_refs: set[str] = set()"
+      },
+      {
+        "line": 3251,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 3398,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n.get(\"id\") for n in nodes}"
+      },
+      {
+        "line": 4812,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 4998,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 9409,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 9517,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 9596,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 10121,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 10122,
+        "name": "seen_edges",
+        "tuple_arity": 4,
+        "sample": "seen_edges: set[tuple[str, str, str, str | None]] = set()"
+      }
+    ],
+    "error": ""
+  },
+  "examples": [
+    {
+      "source": "case_studies_cme_futures_04_model_based_features_hmm_apply",
+      "target": "case_studies_cme_futures_04_model_based_features_py_ndarray",
+      "edge_count": 3,
+      "relations": [
+        "references"
+      ],
+      "source_files": [
+        "case_studies/cme_futures/04_model_based_features.py"
+      ],
+      "source_locations": [
+        "L1342"
+      ],
+      "contexts": [
+        "generic_arg",
+        "parameter_type",
+        "return_type"
+      ]
+    },
+    {
+      "source": "case_studies_cme_futures_04_model_based_features_smoothed_apply",
+      "target": "case_studies_cme_futures_04_model_based_features_py_ndarray",
+      "edge_count": 3,
+      "relations": [
+        "references"
+      ],
+      "source_files": [
+        "case_studies/cme_futures/04_model_based_features.py"
+      ],
+      "source_locations": [
+        "L1518"
+      ],
+      "contexts": [
+        "generic_arg",
+        "parameter_type",
+        "return_type"
+      ]
+    },
+    {
+      "source": "utils_modeling_prepare_single_fold",
+      "target": "utils_modeling_prepare_single_fold_cast",
+      "edge_count": 3,
+      "relations": [
+        "calls",
+        "contains"
+      ],
+      "source_files": [
+        "utils/modeling.py"
+      ],
+      "source_locations": [
+        "L2130",
+        "L2135",
+        "L2145"
+      ],
+      "contexts": [
+        "",
+        "call"
+      ]
+    },
+    {
+      "source": "case_studies_cme_futures_02_labels_forward_return",
+      "target": "case_studies_cme_futures_02_labels_py_dataframe",
+      "edge_count": 2,
+      "relations": [
+        "references"
+      ],
+      "source_files": [
+        "case_studies/cme_futures/02_labels.py"
+      ],
+      "source_locations": [
+        "L277"
+      ],
+      "contexts": [
+        "parameter_type",
+        "return_type"
+      ]
+    },
+    {
+      "source": "case_studies_cme_futures_03_financial_features_term_structure",
+      "target": "case_studies_cme_futures_03_financial_features_py_dataframe",
+      "edge_count": 2,
+      "relations": [
+        "references"
+      ],
+      "source_files": [
+        "case_studies/cme_futures/03_financial_features.py"
+      ],
+      "source_locations": [
+        "L289"
+      ],
+      "contexts": [
+        "parameter_type",
+        "return_type"
+      ]
+    }
+  ]
+}

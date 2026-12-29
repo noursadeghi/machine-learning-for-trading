@@ -1,0 +1,532 @@
+Graph: graphify-out/graph.json (966 nodes) | Traversal: BFS depth=2 | Start: ['Sessions a label looks forward over, from its `setup.yaml` buffer.', 'momentum_volatility_block()', 'Sessions whose *median* product coverage falls below ``min_coverage``. The…', 'label_diagnostics.py', 'resolve_rebalance_timestamps()'] | 130 nodes found
+
+[i] Complete answer over budget: all 130 nodes and 398 edges shown (~22216 tokens vs the requested ~5200-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Narrow with context_filter=['call'] or use get_node for a specific symbol to reduce size instead.
+
+NODE Sessions a label looks forward over, from its `setup.yaml` buffer. [src=case_studies/cme_futures/05_evaluation.py loc=L148 community=Feature Evaluation]
+NODE momentum_volatility_block() [src=case_studies/utils/feature_engineering.py loc=L176 community=Session Based Momentum Windows]
+NODE Sessions whose *median* product coverage falls below ``min_coverage``. The… [src=case_studies/utils/session_quality.py loc=L170 community=Session Quality and Roll Tests]
+NODE label_diagnostics.py [src=case_studies/utils/label_diagnostics.py loc=L1 community=Label Overlap Diagnostics]
+NODE resolve_rebalance_timestamps() [src=case_studies/utils/backtest_loaders.py loc=L902 community=Rebalance Schedules and Metrics]
+NODE horizon_sessions() [src=case_studies/cme_futures/05_evaluation.py loc=L147 community=Feature Evaluation]
+NODE incomplete_sessions() [src=case_studies/utils/session_quality.py loc=L162 community=Session Quality and Roll Tests]
+NODE Panel diagnostics for overlapping labels, shared across the case studies. Both… [src=case_studies/utils/label_diagnostics.py loc=L1 community=Label Overlap Diagnostics]
+NODE Return (rows, N_eff) for a label sampled every bar over *horizon* bars. Pass… [src=case_studies/utils/label_diagnostics.py loc=L76 community=Label Overlap Diagnostics]
+NODE panel_autocorrelation() [src=case_studies/utils/label_diagnostics.py loc=L27 community=Label Overlap Diagnostics]
+NODE effective_sample_size() [src=case_studies/utils/label_diagnostics.py loc=L68 community=Label Overlap Diagnostics]
+NODE Autocorrelation of *column* at lags 1..max_lag, pooled across entities. A pair… [src=case_studies/utils/label_diagnostics.py loc=L35 community=Label Overlap Diagnostics]
+NODE Resolve exact rebalance timestamps from cadence + calendar + available data.… [src=case_studies/utils/backtest_loaders.py loc=L907 community=Rebalance Schedules and Metrics]
+NODE thin_to_rebalance_dates() [src=case_studies/utils/backtest_loaders.py loc=L1164 community=Rebalance Schedules and Metrics]
+NODE 02_labels.py [src=case_studies/cme_futures/02_labels.py loc=L1 community=Label and Feasibility Notebooks]
+NODE CME Futures: Label Engineering. [src=case_studies/cme_futures/02_labels.py loc=L56 community=Label and Feasibility Notebooks]
+NODE forward_return() [src=case_studies/cme_futures/02_labels.py loc=L277 community=Forward Return Construction]
+NODE resolve_label_horizon() [src=utils/artifact_specs.py loc=L177 community=Modeling Dataset Contracts]
+NODE test_skeleton_sessions_are_not_judged() [src=tests/test_session_completeness.py loc=L89 community=Session Quality and Roll Tests]
+NODE ml4t_engineer_labeling [src= loc= community=Label Overlap Diagnostics]
+NODE polars [src= loc= community=Carry and Financial Features]
+NODE backtest_loaders.py [src=case_studies/utils/backtest_loaders.py loc=L1 community=Backtest Price Loading]
+NODE 03_financial_features.py [src=case_studies/cme_futures/03_financial_features.py loc=L1 community=Carry and Financial Features]
+NODE feature_engineering.py [src=case_studies/utils/feature_engineering.py loc=L1 community=Feature Visualization Helpers]
+NODE numpy [src= loc= community=Label Overlap Diagnostics]
+NODE DataFrame [src= loc= community=Feature Visualization Helpers]
+NODE resolve_decision_schedule() [src=case_studies/utils/backtest_loaders.py loc=L1099 community=Rebalance Schedules and Metrics]
+NODE price_features() [src=case_studies/cme_futures/03_financial_features.py loc=L348 community=Carry and Financial Features]
+NODE _on_the_clock() [src=case_studies/utils/backtest_loaders.py loc=L884 community=Rebalance Schedules and Metrics]
+NODE trailing_return() [src=case_studies/utils/feature_engineering.py loc=L358 community=Session Based Momentum Windows]
+NODE trailing_sharpe() [src=case_studies/utils/feature_engineering.py loc=L379 community=Session Based Momentum Windows]
+NODE trailing_volatility() [src=case_studies/utils/feature_engineering.py loc=L365 community=Session Based Momentum Windows]
+NODE _intraday_cadence_interval() [src=case_studies/utils/backtest_loaders.py loc=L868 community=Rebalance Schedules and Metrics]
+NODE Series [src= loc= community=Rebalance Schedules and Metrics]
+NODE Trailing returns, volatility and risk-adjusted returns, over one entity. Three… [src=case_studies/utils/feature_engineering.py loc=L188 community=Session Based Momentum Windows]
+NODE modeling.py [src=utils/modeling.py loc=L1 community=Modeling Dataset Contracts]
+NODE 04_model_based_features.py [src=case_studies/cme_futures/04_model_based_features.py loc=L1 community=Temporal Model Features]
+NODE artifact_specs.py [src=utils/artifact_specs.py loc=L1 community=Artifact Specification Loading]
+NODE cv_splits.py [src=utils/cv_splits.py loc=L1 community=Temporal Cross Validation]
+NODE yaml [src= loc= community=Market Configuration and Holdout]
+NODE 05_evaluation.py [src=case_studies/cme_futures/05_evaluation.py loc=L1 community=Feature Evaluation]
+NODE get_case_study_dir() [src=utils/paths.py loc=L302 community=Artifact Specification Loading]
+NODE artifact_digest.py [src=case_studies/utils/artifact_digest.py loc=L1 community=Artifact Identity and Digests]
+NODE generate_cv_splits() [src=utils/cv_splits.py loc=L272 community=Temporal Cross Validation]
+NODE paths.py [src=utils/paths.py loc=L1 community=Repository Path Helpers]
+NODE __init__.py [src=data/__init__.py loc=L1 community=Futures Data Access]
+NODE 01_feasibility_analysis.py [src=case_studies/cme_futures/01_feasibility_analysis.py loc=L1 community=Label and Feasibility Notebooks]
+NODE artifact_quality.py [src=case_studies/utils/artifact_quality.py loc=L1 community=Artifact Quality Diagnostics]
+NODE load_cme_futures() [src=data/futures/loader.py loc=L12 community=Futures Data Access]
+NODE datetime [src= loc= community=Label and Feasibility Notebooks]
+NODE contracts.py [src=data/futures/contracts.py loc=L1 community=Contract Identity and Carry]
+NODE test_session_completeness.py [src=tests/test_session_completeness.py loc=L1 community=Session Quality and Roll Tests]
+NODE value_digest() [src=case_studies/utils/artifact_digest.py loc=L56 community=Artifact Identity and Digests]
+NODE expiry_ordered_curve() [src=data/futures/contracts.py loc=L145 community=Carry and Financial Features]
+NODE re [src= loc= community=Temporal Cross Validation]
+NODE quality_report() [src=case_studies/utils/artifact_quality.py loc=L202 community=Artifact Quality Diagnostics]
+NODE session_quality.py [src=case_studies/utils/session_quality.py loc=L1 community=Session Quality and Roll Tests]
+NODE write_artifact() [src=case_studies/utils/artifact_digest.py loc=L189 community=Artifact Identity and Digests]
+NODE plot_persistence() [src=case_studies/utils/feature_engineering.py loc=L1054 community=Label Overlap Diagnostics]
+NODE annualized_carry() [src=data/futures/contracts.py loc=L185 community=Contract Identity and Carry]
+NODE build_features() [src=case_studies/cme_futures/03_financial_features.py loc=L538 community=Carry and Financial Features]
+NODE session_coverage() [src=case_studies/utils/session_quality.py loc=L109 community=Session Quality and Roll Tests]
+NODE matplotlib_pyplot [src= loc= community=Feature Visualization Helpers]
+NODE compute_dsr_table() [src=case_studies/utils/backtest_loaders.py loc=L1347 community=Rebalance Schedules and Metrics]
+NODE extract_daily_returns_frame() [src=case_studies/utils/backtest_loaders.py loc=L1563 community=Backtest Price Loading]
+NODE plot_redundancy_clusters() [src=case_studies/utils/feature_engineering.py loc=L961 community=Feature Visualization Helpers]
+NODE collections_abc [src= loc= community=Temporal Cross Validation]
+NODE DataFrame [src= loc= community=Carry and Financial Features]
+NODE compute_allocator_metrics() [src=case_studies/utils/backtest_loaders.py loc=L1225 community=Rebalance Schedules and Metrics]
+NODE FeatureFamily [src=case_studies/utils/feature_engineering.py loc=L74 community=Feature Family Register]
+NODE has_value() [src=case_studies/utils/feature_engineering.py loc=L408 community=Feature Warmup and Coverage]
+NODE Expr [src= loc= community=Session Based Momentum Windows]
+NODE register_frame() [src=case_studies/utils/feature_engineering.py loc=L132 community=Feature Family Register]
+NODE math [src= loc= community=Contract Identity and Carry]
+NODE _hmm_recording_fit() [src=case_studies/cme_futures/04_model_based_features.py loc=L1370 community=Temporal Model Features]
+NODE render_quality_report() [src=case_studies/utils/artifact_quality.py loc=L338 community=Carry and Financial Features]
+NODE assert_values_agree() [src=case_studies/utils/feature_engineering.py loc=L477 community=Label Overlap Diagnostics]
+NODE cross_sectional_percentile() [src=case_studies/utils/feature_engineering.py loc=L329 community=Carry and Financial Features]
+NODE family_coverage() [src=case_studies/utils/feature_engineering.py loc=L533 community=Feature Warmup and Coverage]
+NODE plot_coverage_through_time() [src=case_studies/utils/feature_engineering.py loc=L698 community=Feature Visualization Helpers]
+NODE plot_cross_sectional_dispersion() [src=case_studies/utils/feature_engineering.py loc=L802 community=Feature Visualization Helpers]
+NODE plot_feature_distributions() [src=case_studies/utils/feature_engineering.py loc=L745 community=Feature Visualization Helpers]
+NODE quantile_profile() [src=case_studies/utils/feature_engineering.py loc=L575 community=Feature Visualization Helpers]
+NODE rolling_zscore() [src=case_studies/utils/feature_engineering.py loc=L345 community=Carry and Financial Features]
+NODE warmup_audit() [src=case_studies/utils/feature_engineering.py loc=L429 community=Feature Warmup and Coverage]
+NODE utils_style [src= loc= community=Label and Feasibility Notebooks]
+NODE assign_families() [src=case_studies/utils/feature_engineering.py loc=L105 community=Feature Family Register]
+NODE _bootstrap_median_interval() [src=case_studies/utils/feature_engineering.py loc=L1033 community=Label Overlap Diagnostics]
+NODE clip_within_date() [src=case_studies/utils/feature_engineering.py loc=L291 community=Feature Visualization Helpers]
+NODE _cycle() [src=case_studies/utils/feature_engineering.py loc=L680 community=Feature Visualization Helpers]
+NODE plot_timing_contract() [src=case_studies/utils/feature_engineering.py loc=L854 community=Feature Visualization Helpers]
+NODE relative_volume_block() [src=case_studies/utils/feature_engineering.py loc=L243 community=Feature Visualization Helpers]
+NODE trailing_volume_ratio() [src=case_studies/utils/feature_engineering.py loc=L267 community=Feature Visualization Helpers]
+NODE check_declared_exclusions() [src=case_studies/utils/session_quality.py loc=L199 community=Session Quality and Roll Tests]
+NODE test_whole_panel_hour_collapse_is_reported() [src=tests/test_session_completeness.py loc=L62 community=Session Quality and Roll Tests]
+NODE array_sha256() [src=utils/modeling.py loc=L69 community=Contract Identity and Carry]
+NODE compute_classification_metrics() [src=utils/modeling.py loc=L2298 community=Temporal Model Features]
+NODE conformal_quantile() [src=utils/modeling.py loc=L114 community=Contract Identity and Carry]
+NODE resolve_linear_params() [src=utils/modeling.py loc=L1677 community=Fold Preparation and Preprocessing]
+NODE _fft_window_features() [src=case_studies/cme_futures/04_model_based_features.py loc=L943 community=Temporal Model Features]
+NODE rolling_fft_features() [src=case_studies/cme_futures/04_model_based_features.py loc=L984 community=Temporal Model Features]
+NODE contiguous_run() [src=case_studies/utils/feature_engineering.py loc=L313 community=Session Based Momentum Windows]
+NODE drawdown_block() [src=case_studies/utils/feature_engineering.py loc=L221 community=Feature Visualization Helpers]
+NODE families_from_config() [src=case_studies/utils/feature_engineering.py loc=L160 community=Feature Family Register]
+NODE case_studies_utils_warning_policy [src= loc= community=Label and Feasibility Notebooks]
+NODE dataclasses [src= loc= community=Backtest Price Loading]
+NODE test_a_holiday_short_session_is_not_reported() [src=tests/test_session_completeness.py loc=L76 community=Session Quality and Roll Tests]
+NODE Proposed planned weekly schedule [src=WORKPLAN-cme-session-policy.md loc=L128-L132 community=Documented Workflow and Proposed Policy]
+NODE _regime_duration() [src=case_studies/cme_futures/04_model_based_features.py loc=L1289 community=Temporal Model Features]
+NODE _run_lengths() [src=case_studies/cme_futures/04_model_based_features.py loc=L1583 community=Temporal Model Features]
+NODE QuantileProfile [src=case_studies/utils/feature_engineering.py loc=L564 community=Feature Visualization Helpers]
+NODE DataFrame [src= loc= community=Session Quality and Roll Tests]
+NODE ipython_display [src= loc= community=Label and Feasibility Notebooks]
+NODE DataFrame [src= loc= community=Label Overlap Diagnostics]
+NODE ml4t_diagnostic_metrics [src= loc= community=Label and Feasibility Notebooks]
+NODE timedelta [src= loc= community=Rebalance Schedules and Metrics]
+NODE Everything computed from one contract's own price history. [src=case_studies/cme_futures/03_financial_features.py loc=L349 community=Carry and Financial Features]
+NODE The timestamps a strategy decides on: the cadence, advanced by ``step`` slots.… [src=case_studies/utils/backtest_loaders.py loc=L1105 community=Rebalance Schedules and Metrics]
+NODE The interval a cadence token names, or None when it names no intraday interval.… [src=case_studies/utils/backtest_loaders.py loc=L869 community=Rebalance Schedules and Metrics]
+NODE The timestamps whose time of day is a whole number of ``interval`` past… [src=case_studies/utils/backtest_loaders.py loc=L885 community=Rebalance Schedules and Metrics]
+NODE Shared construction, auditing and figures for the ``03_financial_features``… [src=case_studies/utils/feature_engineering.py loc=L1 community=Feature Visualization Helpers]
+NODE Simple return over the trailing *window* bars, within one entity. [src=case_studies/utils/feature_engineering.py loc=L359 community=Session Based Momentum Windows]
+NODE Annualized close-to-close volatility over the trailing *window* bars. [src=case_studies/utils/feature_engineering.py loc=L372 community=Session Based Momentum Windows]
+NODE Annualized trailing Sharpe ratio: mean log return over its own dispersion. Both… [src=case_studies/utils/feature_engineering.py loc=L386 community=Session Based Momentum Windows]
+NODE ndarray [src= loc= community=Label Overlap Diagnostics]
+NODE fnmatch [src= loc= community=Feature Visualization Helpers]
+NODE matplotlib_figure [src= loc= community=Feature Visualization Helpers]
+NODE scipy_cluster_hierarchy [src= loc= community=Feature Visualization Helpers]
+NODE scipy_spatial_distance [src= loc= community=Feature Visualization Helpers]
+NODE scipy_stats [src= loc= community=Feature Visualization Helpers]
+EDGE label_diagnostics.py --imports [EXTRACTED context=import]--> numpy at=case_studies/utils/label_diagnostics.py:L22
+EDGE label_diagnostics.py --imports [EXTRACTED context=import]--> polars at=case_studies/utils/label_diagnostics.py:L23
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> label_diagnostics.py at=case_studies/cme_futures/02_labels.py:L70
+EDGE label_diagnostics.py --imports_from [EXTRACTED context=import]--> ml4t_engineer_labeling at=case_studies/utils/label_diagnostics.py:L24
+EDGE label_diagnostics.py --contains [EXTRACTED]--> panel_autocorrelation() at=case_studies/utils/label_diagnostics.py:L27
+EDGE label_diagnostics.py --contains [EXTRACTED]--> effective_sample_size() at=case_studies/utils/label_diagnostics.py:L68
+EDGE Panel diagnostics for overlapping labels, shared across the case studies. Both… --rationale_for [EXTRACTED]--> label_diagnostics.py at=case_studies/utils/label_diagnostics.py:L1
+EDGE resolve_decision_schedule() --calls [EXTRACTED context=call]--> resolve_rebalance_timestamps() at=case_studies/utils/backtest_loaders.py:L1125
+EDGE resolve_rebalance_timestamps() --calls [EXTRACTED context=call]--> _on_the_clock() at=case_studies/utils/backtest_loaders.py:L1019
+EDGE resolve_rebalance_timestamps() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/backtest_loaders.py:L944
+EDGE resolve_rebalance_timestamps() --calls [EXTRACTED context=call]--> _intraday_cadence_interval() at=case_studies/utils/backtest_loaders.py:L998
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> resolve_rebalance_timestamps() at=case_studies/cme_futures/03_financial_features.py:L70
+EDGE resolve_rebalance_timestamps() --references [EXTRACTED context=return_type]--> Series at=case_studies/utils/backtest_loaders.py:L902
+EDGE backtest_loaders.py --contains [EXTRACTED]--> resolve_rebalance_timestamps() at=case_studies/utils/backtest_loaders.py:L902
+EDGE Resolve exact rebalance timestamps from cadence + calendar + available data.… --rationale_for [EXTRACTED]--> resolve_rebalance_timestamps() at=case_studies/utils/backtest_loaders.py:L907
+EDGE price_features() --calls [EXTRACTED context=call]--> momentum_volatility_block() at=case_studies/cme_futures/03_financial_features.py:L353
+EDGE momentum_volatility_block() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L203
+EDGE momentum_volatility_block() --calls [EXTRACTED context=call]--> trailing_return() at=case_studies/utils/feature_engineering.py:L205
+EDGE momentum_volatility_block() --calls [EXTRACTED context=call]--> trailing_volatility() at=case_studies/utils/feature_engineering.py:L207
+EDGE momentum_volatility_block() --calls [EXTRACTED context=call]--> trailing_sharpe() at=case_studies/utils/feature_engineering.py:L213
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> momentum_volatility_block() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE momentum_volatility_block() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L176
+EDGE feature_engineering.py --contains [EXTRACTED]--> momentum_volatility_block() at=case_studies/utils/feature_engineering.py:L176
+EDGE Trailing returns, volatility and risk-adjusted returns, over one entity. Three… --rationale_for [EXTRACTED]--> momentum_volatility_block() at=case_studies/utils/feature_engineering.py:L188
+EDGE Sessions a label looks forward over, from its `setup.yaml` buffer. --rationale_for [EXTRACTED]--> horizon_sessions() at=case_studies/cme_futures/05_evaluation.py:L148
+EDGE Sessions whose *median* product coverage falls below ``min_coverage``. The… --rationale_for [EXTRACTED]--> incomplete_sessions() at=case_studies/utils/session_quality.py:L170
+EDGE plot_coverage_through_time() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L698
+EDGE plot_cross_sectional_dispersion() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L802
+EDGE plot_feature_distributions() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L745
+EDGE plot_persistence() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L1054
+EDGE plot_redundancy_clusters() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L961
+EDGE quantile_profile() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L575
+EDGE assert_values_agree() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L477
+EDGE clip_within_date() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L291
+EDGE drawdown_block() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L221
+EDGE family_coverage() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L533
+EDGE register_frame() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L132
+EDGE relative_volume_block() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L243
+EDGE trailing_volume_ratio() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L267
+EDGE warmup_audit() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/feature_engineering.py:L429
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> math at=case_studies/cme_futures/02_labels.py:L58
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> matplotlib_pyplot at=case_studies/cme_futures/02_labels.py:L61
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> yaml at=case_studies/cme_futures/02_labels.py:L64
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> value_digest() at=case_studies/cme_futures/02_labels.py:L68
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> write_artifact() at=case_studies/cme_futures/02_labels.py:L68
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> quality_report() at=case_studies/cme_futures/02_labels.py:L69
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> render_quality_report() at=case_studies/cme_futures/02_labels.py:L69
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> load_cme_futures() at=case_studies/cme_futures/02_labels.py:L72
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> annualized_carry() at=case_studies/cme_futures/02_labels.py:L73
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> expiry_ordered_curve() at=case_studies/cme_futures/02_labels.py:L73
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> resolve_label_horizon() at=case_studies/cme_futures/02_labels.py:L74
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=case_studies/cme_futures/02_labels.py:L75
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/cme_futures/02_labels.py:L59
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> ipython_display at=case_studies/cme_futures/02_labels.py:L65
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> ml4t_diagnostic_metrics at=case_studies/cme_futures/02_labels.py:L66
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> artifact_digest.py at=case_studies/cme_futures/02_labels.py:L68
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> artifact_quality.py at=case_studies/cme_futures/02_labels.py:L69
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> case_studies_utils_warning_policy at=case_studies/cme_futures/02_labels.py:L71
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> __init__.py at=case_studies/cme_futures/02_labels.py:L72
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> contracts.py at=case_studies/cme_futures/02_labels.py:L73
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=case_studies/cme_futures/02_labels.py:L74
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> paths.py at=case_studies/cme_futures/02_labels.py:L75
+EDGE 02_labels.py --imports_from [EXTRACTED context=import]--> utils_style at=case_studies/cme_futures/02_labels.py:L76
+EDGE 02_labels.py --contains [EXTRACTED]--> forward_return() at=case_studies/cme_futures/02_labels.py:L277
+EDGE CME Futures: Label Engineering. --rationale_for [EXTRACTED]--> 02_labels.py at=case_studies/cme_futures/02_labels.py:L56
+EDGE check_declared_exclusions() --calls [EXTRACTED context=call]--> incomplete_sessions() at=case_studies/utils/session_quality.py:L219
+EDGE incomplete_sessions() --calls [EXTRACTED context=call]--> session_coverage() at=case_studies/utils/session_quality.py:L185
+EDGE test_a_holiday_short_session_is_not_reported() --calls [EXTRACTED context=call]--> incomplete_sessions() at=tests/test_session_completeness.py:L85
+EDGE test_skeleton_sessions_are_not_judged() --calls [EXTRACTED context=call]--> incomplete_sessions() at=tests/test_session_completeness.py:L93
+EDGE test_whole_panel_hour_collapse_is_reported() --calls [EXTRACTED context=call]--> incomplete_sessions() at=tests/test_session_completeness.py:L71
+EDGE test_session_completeness.py --imports [EXTRACTED context=import]--> incomplete_sessions() at=tests/test_session_completeness.py:L16
+EDGE incomplete_sessions() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/session_quality.py:L162
+EDGE session_quality.py --contains [EXTRACTED]--> incomplete_sessions() at=case_studies/utils/session_quality.py:L162
+EDGE thin_to_rebalance_dates() --calls [EXTRACTED context=call]--> resolve_decision_schedule() at=case_studies/utils/backtest_loaders.py:L1205
+EDGE The timestamps a strategy decides on: the cadence, advanced by ``step`` slots.… --rationale_for [EXTRACTED]--> resolve_decision_schedule() at=case_studies/utils/backtest_loaders.py:L1105
+EDGE Proposed planned weekly schedule --references [EXTRACTED]--> resolve_decision_schedule() at=WORKPLAN-cme-session-policy.md:L131-L132
+EDGE trailing_return() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L358
+EDGE Simple return over the trailing *window* bars, within one entity. --rationale_for [EXTRACTED]--> trailing_return() at=case_studies/utils/feature_engineering.py:L359
+EDGE trailing_volatility() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L365
+EDGE Annualized close-to-close volatility over the trailing *window* bars. --rationale_for [EXTRACTED]--> trailing_volatility() at=case_studies/utils/feature_engineering.py:L372
+EDGE price_features() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/cme_futures/03_financial_features.py:L348
+EDGE Everything computed from one contract's own price history. --rationale_for [EXTRACTED]--> price_features() at=case_studies/cme_futures/03_financial_features.py:L349
+EDGE build_features() --indirect_call [INFERRED context=argument]--> price_features() at=case_studies/cme_futures/03_financial_features.py:L541
+EDGE feature_engineering.py --imports [EXTRACTED context=import]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L26
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> feature_engineering.py at=case_studies/cme_futures/05_evaluation.py:L83
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> collections_abc at=case_studies/utils/feature_engineering.py:L22
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> dataclasses at=case_studies/utils/feature_engineering.py:L23
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> fnmatch at=case_studies/utils/feature_engineering.py:L24
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> matplotlib_figure at=case_studies/utils/feature_engineering.py:L29
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> scipy_cluster_hierarchy at=case_studies/utils/feature_engineering.py:L30
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> scipy_spatial_distance at=case_studies/utils/feature_engineering.py:L31
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> scipy_stats at=case_studies/utils/feature_engineering.py:L32
+EDGE feature_engineering.py --imports_from [EXTRACTED context=import]--> utils_style at=case_studies/utils/feature_engineering.py:L34
+EDGE feature_engineering.py --contains [EXTRACTED]--> _bootstrap_median_interval() at=case_studies/utils/feature_engineering.py:L1033
+EDGE feature_engineering.py --contains [EXTRACTED]--> assign_families() at=case_studies/utils/feature_engineering.py:L105
+EDGE feature_engineering.py --contains [EXTRACTED]--> plot_persistence() at=case_studies/utils/feature_engineering.py:L1054
+EDGE feature_engineering.py --contains [EXTRACTED]--> register_frame() at=case_studies/utils/feature_engineering.py:L132
+EDGE feature_engineering.py --contains [EXTRACTED]--> families_from_config() at=case_studies/utils/feature_engineering.py:L160
+EDGE feature_engineering.py --contains [EXTRACTED]--> drawdown_block() at=case_studies/utils/feature_engineering.py:L221
+EDGE feature_engineering.py --contains [EXTRACTED]--> relative_volume_block() at=case_studies/utils/feature_engineering.py:L243
+EDGE feature_engineering.py --contains [EXTRACTED]--> trailing_volume_ratio() at=case_studies/utils/feature_engineering.py:L267
+EDGE feature_engineering.py --contains [EXTRACTED]--> clip_within_date() at=case_studies/utils/feature_engineering.py:L291
+EDGE feature_engineering.py --contains [EXTRACTED]--> contiguous_run() at=case_studies/utils/feature_engineering.py:L313
+EDGE feature_engineering.py --contains [EXTRACTED]--> cross_sectional_percentile() at=case_studies/utils/feature_engineering.py:L329
+EDGE feature_engineering.py --contains [EXTRACTED]--> rolling_zscore() at=case_studies/utils/feature_engineering.py:L345
+EDGE feature_engineering.py --contains [EXTRACTED]--> has_value() at=case_studies/utils/feature_engineering.py:L408
+EDGE feature_engineering.py --contains [EXTRACTED]--> warmup_audit() at=case_studies/utils/feature_engineering.py:L429
+EDGE feature_engineering.py --contains [EXTRACTED]--> assert_values_agree() at=case_studies/utils/feature_engineering.py:L477
+EDGE feature_engineering.py --contains [EXTRACTED]--> family_coverage() at=case_studies/utils/feature_engineering.py:L533
+EDGE feature_engineering.py --contains [EXTRACTED]--> QuantileProfile at=case_studies/utils/feature_engineering.py:L564
+EDGE feature_engineering.py --contains [EXTRACTED]--> quantile_profile() at=case_studies/utils/feature_engineering.py:L575
+EDGE feature_engineering.py --contains [EXTRACTED]--> _cycle() at=case_studies/utils/feature_engineering.py:L680
+EDGE feature_engineering.py --contains [EXTRACTED]--> plot_coverage_through_time() at=case_studies/utils/feature_engineering.py:L698
+EDGE feature_engineering.py --contains [EXTRACTED]--> FeatureFamily at=case_studies/utils/feature_engineering.py:L74
+EDGE feature_engineering.py --contains [EXTRACTED]--> plot_feature_distributions() at=case_studies/utils/feature_engineering.py:L745
+EDGE feature_engineering.py --contains [EXTRACTED]--> plot_cross_sectional_dispersion() at=case_studies/utils/feature_engineering.py:L802
+EDGE feature_engineering.py --contains [EXTRACTED]--> plot_timing_contract() at=case_studies/utils/feature_engineering.py:L854
+EDGE feature_engineering.py --contains [EXTRACTED]--> plot_redundancy_clusters() at=case_studies/utils/feature_engineering.py:L961
+EDGE Shared construction, auditing and figures for the ``03_financial_features``… --rationale_for [EXTRACTED]--> feature_engineering.py at=case_studies/utils/feature_engineering.py:L1
+EDGE compute_dsr_table() --references [EXTRACTED context=generic_arg]--> Series at=case_studies/utils/backtest_loaders.py:L1347
+EDGE compute_allocator_metrics() --references [EXTRACTED context=parameter_type]--> Series at=case_studies/utils/backtest_loaders.py:L1225
+EDGE trailing_sharpe() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L379
+EDGE Annualized trailing Sharpe ratio: mean log return over its own dispersion. Both… --rationale_for [EXTRACTED]--> trailing_sharpe() at=case_studies/utils/feature_engineering.py:L386
+EDGE panel_autocorrelation() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/label_diagnostics.py:L27
+EDGE panel_autocorrelation() --references [EXTRACTED context=return_type]--> ndarray at=case_studies/utils/label_diagnostics.py:L27
+EDGE Autocorrelation of *column* at lags 1..max_lag, pooled across entities. A pair… --rationale_for [EXTRACTED]--> panel_autocorrelation() at=case_studies/utils/label_diagnostics.py:L35
+EDGE effective_sample_size() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/label_diagnostics.py:L68
+EDGE Return (rows, N_eff) for a label sampled every bar over *horizon* bars. Pass… --rationale_for [EXTRACTED]--> effective_sample_size() at=case_studies/utils/label_diagnostics.py:L76
+EDGE _fft_window_features() --calls [EXTRACTED context=call]--> numpy at=case_studies/cme_futures/04_model_based_features.py:L946
+EDGE _hmm_recording_fit() --calls [EXTRACTED context=call]--> numpy at=case_studies/cme_futures/04_model_based_features.py:L1374
+EDGE _regime_duration() --calls [EXTRACTED context=call]--> numpy at=case_studies/cme_futures/04_model_based_features.py:L1290
+EDGE rolling_fft_features() --calls [EXTRACTED context=call]--> numpy at=case_studies/cme_futures/04_model_based_features.py:L993
+EDGE _run_lengths() --calls [EXTRACTED context=call]--> numpy at=case_studies/cme_futures/04_model_based_features.py:L1586
+EDGE compute_dsr_table() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/backtest_loaders.py:L1386
+EDGE extract_daily_returns_frame() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/backtest_loaders.py:L1607
+EDGE assert_values_agree() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L507
+EDGE _bootstrap_median_interval() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L1047
+EDGE plot_feature_distributions() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L762
+EDGE plot_persistence() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L1090
+EDGE plot_redundancy_clusters() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L997
+EDGE generate_cv_splits() --calls [EXTRACTED context=call]--> numpy at=utils/cv_splits.py:L404
+EDGE array_sha256() --calls [EXTRACTED context=call]--> numpy at=utils/modeling.py:L75
+EDGE compute_classification_metrics() --calls [EXTRACTED context=call]--> numpy at=utils/modeling.py:L2335
+EDGE conformal_quantile() --calls [EXTRACTED context=call]--> numpy at=utils/modeling.py:L149
+EDGE resolve_linear_params() --calls [EXTRACTED context=call]--> numpy at=utils/modeling.py:L1716
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> numpy at=case_studies/cme_futures/01_feasibility_analysis.py:L55
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> numpy at=case_studies/cme_futures/04_model_based_features.py:L75
+EDGE 05_evaluation.py --imports [EXTRACTED context=import]--> numpy at=case_studies/cme_futures/05_evaluation.py:L70
+EDGE cv_splits.py --imports [EXTRACTED context=import]--> numpy at=utils/cv_splits.py:L36
+EDGE modeling.py --imports [EXTRACTED context=import]--> numpy at=utils/modeling.py:L37
+EDGE horizon_sessions() --calls [EXTRACTED context=call]--> re at=case_studies/cme_futures/05_evaluation.py:L149
+EDGE 05_evaluation.py --contains [EXTRACTED]--> horizon_sessions() at=case_studies/cme_futures/05_evaluation.py:L147
+EDGE _intraday_cadence_interval() --references [EXTRACTED context=return_type]--> timedelta at=case_studies/utils/backtest_loaders.py:L868
+EDGE The interval a cadence token names, or None when it names no intraday interval.… --rationale_for [EXTRACTED]--> _intraday_cadence_interval() at=case_studies/utils/backtest_loaders.py:L869
+EDGE _on_the_clock() --references [EXTRACTED context=parameter_type]--> timedelta at=case_studies/utils/backtest_loaders.py:L884
+EDGE The timestamps whose time of day is a whole number of ``interval`` past… --rationale_for [EXTRACTED]--> _on_the_clock() at=case_studies/utils/backtest_loaders.py:L885
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> re at=case_studies/cme_futures/01_feasibility_analysis.py:L51
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> matplotlib_pyplot at=case_studies/cme_futures/01_feasibility_analysis.py:L54
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> polars at=case_studies/cme_futures/01_feasibility_analysis.py:L56
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> yaml at=case_studies/cme_futures/01_feasibility_analysis.py:L57
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> load_cme_futures() at=case_studies/cme_futures/01_feasibility_analysis.py:L63
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> generate_cv_splits() at=case_studies/cme_futures/01_feasibility_analysis.py:L65
+EDGE 01_feasibility_analysis.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=case_studies/cme_futures/01_feasibility_analysis.py:L66
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/cme_futures/01_feasibility_analysis.py:L52
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> ipython_display at=case_studies/cme_futures/01_feasibility_analysis.py:L58
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> case_studies_utils_warning_policy at=case_studies/cme_futures/01_feasibility_analysis.py:L62
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> __init__.py at=case_studies/cme_futures/01_feasibility_analysis.py:L63
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> cv_splits.py at=case_studies/cme_futures/01_feasibility_analysis.py:L65
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> paths.py at=case_studies/cme_futures/01_feasibility_analysis.py:L66
+EDGE 01_feasibility_analysis.py --imports_from [EXTRACTED context=import]--> utils_style at=case_studies/cme_futures/01_feasibility_analysis.py:L67
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> numpy at=case_studies/cme_futures/02_labels.py:L62
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> polars at=case_studies/cme_futures/02_labels.py:L63
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> effective_sample_size() at=case_studies/cme_futures/02_labels.py:L70
+EDGE 02_labels.py --imports [EXTRACTED context=import]--> panel_autocorrelation() at=case_studies/cme_futures/02_labels.py:L70
+EDGE forward_return() --calls [EXTRACTED context=call]--> polars at=case_studies/cme_futures/02_labels.py:L279
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> numpy at=case_studies/cme_futures/03_financial_features.py:L54
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> polars at=case_studies/cme_futures/03_financial_features.py:L57
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> yaml at=case_studies/cme_futures/03_financial_features.py:L58
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> value_digest() at=case_studies/cme_futures/03_financial_features.py:L64
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> write_artifact() at=case_studies/cme_futures/03_financial_features.py:L64
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> quality_report() at=case_studies/cme_futures/03_financial_features.py:L65
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> render_quality_report() at=case_studies/cme_futures/03_financial_features.py:L65
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> assert_values_agree() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> assign_families() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> cross_sectional_percentile() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> families_from_config() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> family_coverage() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> plot_coverage_through_time() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> plot_cross_sectional_dispersion() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> plot_feature_distributions() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> plot_persistence() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> plot_redundancy_clusters() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> plot_timing_contract() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> register_frame() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> rolling_zscore() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> trailing_return() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> warmup_audit() at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> load_cme_futures() at=case_studies/cme_futures/03_financial_features.py:L91
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> annualized_carry() at=case_studies/cme_futures/03_financial_features.py:L92
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> expiry_ordered_curve() at=case_studies/cme_futures/03_financial_features.py:L92
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> resolve_label_horizon() at=case_studies/cme_futures/03_financial_features.py:L93
+EDGE 03_financial_features.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=case_studies/cme_futures/03_financial_features.py:L94
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/cme_futures/03_financial_features.py:L52
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> artifact_digest.py at=case_studies/cme_futures/03_financial_features.py:L64
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> artifact_quality.py at=case_studies/cme_futures/03_financial_features.py:L65
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> backtest_loaders.py at=case_studies/cme_futures/03_financial_features.py:L70
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> feature_engineering.py at=case_studies/cme_futures/03_financial_features.py:L71
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> case_studies_utils_warning_policy at=case_studies/cme_futures/03_financial_features.py:L90
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> __init__.py at=case_studies/cme_futures/03_financial_features.py:L91
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> contracts.py at=case_studies/cme_futures/03_financial_features.py:L92
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=case_studies/cme_futures/03_financial_features.py:L93
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> paths.py at=case_studies/cme_futures/03_financial_features.py:L94
+EDGE 03_financial_features.py --imports_from [EXTRACTED context=import]--> utils_style at=case_studies/cme_futures/03_financial_features.py:L95
+EDGE 03_financial_features.py --contains [EXTRACTED]--> price_features() at=case_studies/cme_futures/03_financial_features.py:L348
+EDGE 03_financial_features.py --contains [EXTRACTED]--> build_features() at=case_studies/cme_futures/03_financial_features.py:L538
+EDGE build_features() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/cme_futures/03_financial_features.py:L538
+EDGE price_features() --calls [EXTRACTED context=call]--> polars at=case_studies/cme_futures/03_financial_features.py:L361
+EDGE price_features() --calls [EXTRACTED context=call]--> trailing_return() at=case_studies/cme_futures/03_financial_features.py:L364
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> load_cme_futures() at=case_studies/cme_futures/04_model_based_features.py:L100
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> annualized_carry() at=case_studies/cme_futures/04_model_based_features.py:L101
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> expiry_ordered_curve() at=case_studies/cme_futures/04_model_based_features.py:L101
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> generate_cv_splits() at=case_studies/cme_futures/04_model_based_features.py:L103
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=case_studies/cme_futures/04_model_based_features.py:L104
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> re at=case_studies/cme_futures/04_model_based_features.py:L64
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> polars at=case_studies/cme_futures/04_model_based_features.py:L78
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> value_digest() at=case_studies/cme_futures/04_model_based_features.py:L84
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> quality_report() at=case_studies/cme_futures/04_model_based_features.py:L85
+EDGE 04_model_based_features.py --imports [EXTRACTED context=import]--> render_quality_report() at=case_studies/cme_futures/04_model_based_features.py:L85
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> __init__.py at=case_studies/cme_futures/04_model_based_features.py:L100
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> contracts.py at=case_studies/cme_futures/04_model_based_features.py:L101
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=case_studies/cme_futures/04_model_based_features.py:L102
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> cv_splits.py at=case_studies/cme_futures/04_model_based_features.py:L103
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> paths.py at=case_studies/cme_futures/04_model_based_features.py:L104
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> utils_style at=case_studies/cme_futures/04_model_based_features.py:L106
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/cme_futures/04_model_based_features.py:L68
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> artifact_digest.py at=case_studies/cme_futures/04_model_based_features.py:L84
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> artifact_quality.py at=case_studies/cme_futures/04_model_based_features.py:L85
+EDGE 04_model_based_features.py --imports_from [EXTRACTED context=import]--> case_studies_utils_warning_policy at=case_studies/cme_futures/04_model_based_features.py:L99
+EDGE 04_model_based_features.py --contains [EXTRACTED]--> _regime_duration() at=case_studies/cme_futures/04_model_based_features.py:L1289
+EDGE 04_model_based_features.py --contains [EXTRACTED]--> _hmm_recording_fit() at=case_studies/cme_futures/04_model_based_features.py:L1370
+EDGE 04_model_based_features.py --contains [EXTRACTED]--> _run_lengths() at=case_studies/cme_futures/04_model_based_features.py:L1583
+EDGE 04_model_based_features.py --contains [EXTRACTED]--> _fft_window_features() at=case_studies/cme_futures/04_model_based_features.py:L943
+EDGE 04_model_based_features.py --contains [EXTRACTED]--> rolling_fft_features() at=case_studies/cme_futures/04_model_based_features.py:L984
+EDGE rolling_fft_features() --calls [EXTRACTED context=call]--> _fft_window_features() at=case_studies/cme_futures/04_model_based_features.py:L999
+EDGE 05_evaluation.py --imports [EXTRACTED context=import]--> re at=case_studies/cme_futures/05_evaluation.py:L67
+EDGE 05_evaluation.py --imports [EXTRACTED context=import]--> polars at=case_studies/cme_futures/05_evaluation.py:L73
+EDGE 05_evaluation.py --imports [EXTRACTED context=import]--> quantile_profile() at=case_studies/cme_futures/05_evaluation.py:L83
+EDGE 05_evaluation.py --imports [EXTRACTED context=import]--> generate_cv_splits() at=case_studies/cme_futures/05_evaluation.py:L85
+EDGE 05_evaluation.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=case_studies/cme_futures/05_evaluation.py:L87
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/cme_futures/05_evaluation.py:L68
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> ipython_display at=case_studies/cme_futures/05_evaluation.py:L74
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> ml4t_diagnostic_metrics at=case_studies/cme_futures/05_evaluation.py:L76
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=case_studies/cme_futures/05_evaluation.py:L84
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> cv_splits.py at=case_studies/cme_futures/05_evaluation.py:L85
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> paths.py at=case_studies/cme_futures/05_evaluation.py:L87
+EDGE 05_evaluation.py --imports_from [EXTRACTED context=import]--> utils_style at=case_studies/cme_futures/05_evaluation.py:L88
+EDGE artifact_digest.py --imports [EXTRACTED context=import]--> polars at=case_studies/utils/artifact_digest.py:L26
+EDGE artifact_digest.py --imports_from [EXTRACTED context=import]--> collections_abc at=case_studies/utils/artifact_digest.py:L21
+EDGE artifact_digest.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/utils/artifact_digest.py:L22
+EDGE artifact_digest.py --contains [EXTRACTED]--> write_artifact() at=case_studies/utils/artifact_digest.py:L189
+EDGE artifact_digest.py --contains [EXTRACTED]--> value_digest() at=case_studies/utils/artifact_digest.py:L56
+EDGE modeling.py --imports [EXTRACTED context=import]--> value_digest() at=utils/modeling.py:L756
+EDGE artifact_quality.py --imports [EXTRACTED context=import]--> polars at=case_studies/utils/artifact_quality.py:L29
+EDGE artifact_quality.py --imports_from [EXTRACTED context=import]--> collections_abc at=case_studies/utils/artifact_quality.py:L26
+EDGE artifact_quality.py --contains [EXTRACTED]--> quality_report() at=case_studies/utils/artifact_quality.py:L202
+EDGE artifact_quality.py --contains [EXTRACTED]--> render_quality_report() at=case_studies/utils/artifact_quality.py:L338
+EDGE render_quality_report() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/artifact_quality.py:L362
+EDGE backtest_loaders.py --imports [EXTRACTED context=import]--> re at=case_studies/utils/backtest_loaders.py:L34
+EDGE backtest_loaders.py --imports [EXTRACTED context=import]--> numpy at=case_studies/utils/backtest_loaders.py:L42
+EDGE backtest_loaders.py --imports [EXTRACTED context=import]--> polars at=case_studies/utils/backtest_loaders.py:L43
+EDGE backtest_loaders.py --imports [EXTRACTED context=import]--> yaml at=case_studies/utils/backtest_loaders.py:L44
+EDGE backtest_loaders.py --imports [EXTRACTED context=import]--> load_cme_futures() at=case_studies/utils/backtest_loaders.py:L440
+EDGE backtest_loaders.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=case_studies/utils/backtest_loaders.py:L49
+EDGE backtest_loaders.py --imports_from [EXTRACTED context=import]--> dataclasses at=case_studies/utils/backtest_loaders.py:L36
+EDGE backtest_loaders.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/utils/backtest_loaders.py:L37
+EDGE backtest_loaders.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=case_studies/utils/backtest_loaders.py:L47
+EDGE backtest_loaders.py --imports_from [EXTRACTED context=import]--> paths.py at=case_studies/utils/backtest_loaders.py:L49
+EDGE backtest_loaders.py --contains [EXTRACTED]--> resolve_decision_schedule() at=case_studies/utils/backtest_loaders.py:L1099
+EDGE backtest_loaders.py --contains [EXTRACTED]--> thin_to_rebalance_dates() at=case_studies/utils/backtest_loaders.py:L1164
+EDGE backtest_loaders.py --contains [EXTRACTED]--> compute_allocator_metrics() at=case_studies/utils/backtest_loaders.py:L1225
+EDGE backtest_loaders.py --contains [EXTRACTED]--> compute_dsr_table() at=case_studies/utils/backtest_loaders.py:L1347
+EDGE backtest_loaders.py --contains [EXTRACTED]--> extract_daily_returns_frame() at=case_studies/utils/backtest_loaders.py:L1563
+EDGE backtest_loaders.py --contains [EXTRACTED]--> _intraday_cadence_interval() at=case_studies/utils/backtest_loaders.py:L868
+EDGE backtest_loaders.py --contains [EXTRACTED]--> _on_the_clock() at=case_studies/utils/backtest_loaders.py:L884
+EDGE compute_allocator_metrics() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/backtest_loaders.py:L1288
+EDGE compute_dsr_table() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/backtest_loaders.py:L1391
+EDGE extract_daily_returns_frame() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/backtest_loaders.py:L1587
+EDGE resolve_decision_schedule() --calls [EXTRACTED context=call]--> _intraday_cadence_interval() at=case_studies/utils/backtest_loaders.py:L1122
+EDGE _on_the_clock() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/backtest_loaders.py:L888
+EDGE resolve_decision_schedule() --calls [EXTRACTED context=call]--> _on_the_clock() at=case_studies/utils/backtest_loaders.py:L1124
+EDGE _on_the_clock() --references [EXTRACTED context=return_type]--> Series at=case_studies/utils/backtest_loaders.py:L884
+EDGE resolve_decision_schedule() --references [EXTRACTED context=return_type]--> Series at=case_studies/utils/backtest_loaders.py:L1099
+EDGE thin_to_rebalance_dates() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/backtest_loaders.py:L1209
+EDGE feature_engineering.py --imports [EXTRACTED context=import]--> numpy at=case_studies/utils/feature_engineering.py:L27
+EDGE feature_engineering.py --imports [EXTRACTED context=import]--> polars at=case_studies/utils/feature_engineering.py:L28
+EDGE feature_engineering.py --contains [EXTRACTED]--> trailing_return() at=case_studies/utils/feature_engineering.py:L358
+EDGE feature_engineering.py --contains [EXTRACTED]--> trailing_volatility() at=case_studies/utils/feature_engineering.py:L365
+EDGE feature_engineering.py --contains [EXTRACTED]--> trailing_sharpe() at=case_studies/utils/feature_engineering.py:L379
+EDGE assert_values_agree() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L521
+EDGE register_frame() --calls [EXTRACTED context=call]--> assign_families() at=case_studies/utils/feature_engineering.py:L139
+EDGE assign_families() --references [EXTRACTED context=generic_arg]--> FeatureFamily at=case_studies/utils/feature_engineering.py:L105
+EDGE plot_persistence() --calls [EXTRACTED context=call]--> _bootstrap_median_interval() at=case_studies/utils/feature_engineering.py:L1148
+EDGE clip_within_date() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L306
+EDGE relative_volume_block() --calls [EXTRACTED context=call]--> clip_within_date() at=case_studies/utils/feature_engineering.py:L259
+EDGE contiguous_run() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L325
+EDGE contiguous_run() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L313
+EDGE cross_sectional_percentile() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L339
+EDGE cross_sectional_percentile() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L329
+EDGE plot_coverage_through_time() --calls [EXTRACTED context=call]--> _cycle() at=case_studies/utils/feature_engineering.py:L711
+EDGE plot_persistence() --calls [EXTRACTED context=call]--> _cycle() at=case_studies/utils/feature_engineering.py:L1165
+EDGE plot_redundancy_clusters() --calls [EXTRACTED context=call]--> _cycle() at=case_studies/utils/feature_engineering.py:L1014
+EDGE drawdown_block() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L236
+EDGE families_from_config() --calls [EXTRACTED context=call]--> FeatureFamily at=case_studies/utils/feature_engineering.py:L168
+EDGE family_coverage() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L551
+EDGE family_coverage() --calls [EXTRACTED context=call]--> has_value() at=case_studies/utils/feature_engineering.py:L557
+EDGE plot_timing_contract() --references [EXTRACTED context=generic_arg]--> FeatureFamily at=case_studies/utils/feature_engineering.py:L854
+EDGE register_frame() --references [EXTRACTED context=generic_arg]--> FeatureFamily at=case_studies/utils/feature_engineering.py:L132
+EDGE has_value() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L423
+EDGE warmup_audit() --calls [EXTRACTED context=call]--> has_value() at=case_studies/utils/feature_engineering.py:L452
+EDGE has_value() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L408
+EDGE plot_coverage_through_time() --calls [EXTRACTED context=call]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L709
+EDGE plot_cross_sectional_dispersion() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L820
+EDGE plot_cross_sectional_dispersion() --calls [EXTRACTED context=call]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L835
+EDGE plot_feature_distributions() --calls [EXTRACTED context=call]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L763
+EDGE plot_persistence() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L1117
+EDGE plot_persistence() --calls [EXTRACTED context=call]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L1158
+EDGE plot_redundancy_clusters() --calls [EXTRACTED context=call]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L1005
+EDGE plot_redundancy_clusters() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L994
+EDGE plot_timing_contract() --calls [EXTRACTED context=call]--> matplotlib_pyplot at=case_studies/utils/feature_engineering.py:L869
+EDGE rolling_zscore() --references [EXTRACTED context=return_type]--> Expr at=case_studies/utils/feature_engineering.py:L345
+EDGE quantile_profile() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L625
+EDGE quantile_profile() --calls [EXTRACTED context=call]--> QuantileProfile at=case_studies/utils/feature_engineering.py:L665
+EDGE register_frame() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L141
+EDGE relative_volume_block() --calls [EXTRACTED context=call]--> trailing_volume_ratio() at=case_studies/utils/feature_engineering.py:L260
+EDGE rolling_zscore() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L353
+EDGE trailing_return() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L361
+EDGE trailing_sharpe() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L398
+EDGE trailing_sharpe() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L400
+EDGE trailing_volatility() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/feature_engineering.py:L375
+EDGE trailing_volatility() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L375
+EDGE trailing_volume_ratio() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L284
+EDGE warmup_audit() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/feature_engineering.py:L448
+EDGE effective_sample_size() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/label_diagnostics.py:L123
+EDGE panel_autocorrelation() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/label_diagnostics.py:L52
+EDGE panel_autocorrelation() --calls [EXTRACTED context=call]--> numpy at=case_studies/utils/label_diagnostics.py:L65
+EDGE session_quality.py --imports [EXTRACTED context=import]--> polars at=case_studies/utils/session_quality.py:L41
+EDGE session_quality.py --imports_from [EXTRACTED context=import]--> datetime at=case_studies/utils/session_quality.py:L37
+EDGE test_session_completeness.py --imports_from [EXTRACTED context=import]--> session_quality.py at=tests/test_session_completeness.py:L16
+EDGE session_quality.py --contains [EXTRACTED]--> session_coverage() at=case_studies/utils/session_quality.py:L109
+EDGE session_quality.py --contains [EXTRACTED]--> check_declared_exclusions() at=case_studies/utils/session_quality.py:L199
+EDGE check_declared_exclusions() --references [EXTRACTED context=parameter_type]--> DataFrame at=case_studies/utils/session_quality.py:L199
+EDGE incomplete_sessions() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/session_quality.py:L187
+EDGE session_coverage() --references [EXTRACTED context=return_type]--> DataFrame at=case_studies/utils/session_quality.py:L109
+EDGE session_coverage() --calls [EXTRACTED context=call]--> polars at=case_studies/utils/session_quality.py:L126
+EDGE test_session_completeness.py --imports [EXTRACTED context=import]--> session_coverage() at=tests/test_session_completeness.py:L16
+EDGE artifact_specs.py --imports_from [EXTRACTED context=import]--> collections_abc at=utils/artifact_specs.py:L5
+EDGE cv_splits.py --imports_from [EXTRACTED context=import]--> collections_abc at=utils/cv_splits.py:L32
+EDGE modeling.py --imports_from [EXTRACTED context=import]--> collections_abc at=utils/modeling.py:L32
+EDGE contracts.py --imports [EXTRACTED context=import]--> polars at=data/futures/contracts.py:L18
+EDGE contracts.py --imports_from [EXTRACTED context=import]--> datetime at=data/futures/contracts.py:L15
+EDGE contracts.py --contains [EXTRACTED]--> expiry_ordered_curve() at=data/futures/contracts.py:L145
+EDGE contracts.py --contains [EXTRACTED]--> annualized_carry() at=data/futures/contracts.py:L185
+EDGE expiry_ordered_curve() --calls [EXTRACTED context=call]--> polars at=data/futures/contracts.py:L161
+EDGE __init__.py --imports [EXTRACTED context=import]--> load_cme_futures() at=data/__init__.py:L115
+EDGE modeling.py --imports_from [EXTRACTED context=import]--> dataclasses at=utils/modeling.py:L33
+EDGE test_session_completeness.py --imports_from [EXTRACTED context=import]--> datetime at=tests/test_session_completeness.py:L11
+EDGE conformal_quantile() --calls [EXTRACTED context=call]--> math at=utils/modeling.py:L160
+EDGE modeling.py --imports [EXTRACTED context=import]--> math at=utils/modeling.py:L27
+EDGE test_session_completeness.py --imports [EXTRACTED context=import]--> polars at=tests/test_session_completeness.py:L13
+EDGE cv_splits.py --imports [EXTRACTED context=import]--> polars at=utils/cv_splits.py:L38
+EDGE modeling.py --imports [EXTRACTED context=import]--> polars at=utils/modeling.py:L39
+EDGE cv_splits.py --imports [EXTRACTED context=import]--> re at=utils/cv_splits.py:L31
+EDGE modeling.py --imports [EXTRACTED context=import]--> re at=utils/modeling.py:L30
+EDGE test_session_completeness.py --contains [EXTRACTED]--> test_whole_panel_hour_collapse_is_reported() at=tests/test_session_completeness.py:L62
+EDGE test_session_completeness.py --contains [EXTRACTED]--> test_a_holiday_short_session_is_not_reported() at=tests/test_session_completeness.py:L76
+EDGE test_session_completeness.py --contains [EXTRACTED]--> test_skeleton_sessions_are_not_judged() at=tests/test_session_completeness.py:L89
+EDGE artifact_specs.py --imports [EXTRACTED context=import]--> yaml at=utils/artifact_specs.py:L11
+EDGE artifact_specs.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=utils/artifact_specs.py:L13
+EDGE artifact_specs.py --imports_from [EXTRACTED context=import]--> paths.py at=utils/artifact_specs.py:L13
+EDGE cv_splits.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=utils/cv_splits.py:L41
+EDGE modeling.py --imports_from [EXTRACTED context=import]--> artifact_specs.py at=utils/modeling.py:L42
+EDGE artifact_specs.py --contains [EXTRACTED]--> resolve_label_horizon() at=utils/artifact_specs.py:L177
+EDGE modeling.py --imports [EXTRACTED context=import]--> resolve_label_horizon() at=utils/modeling.py:L42
+EDGE cv_splits.py --imports [EXTRACTED context=import]--> yaml at=utils/cv_splits.py:L39
+EDGE cv_splits.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=utils/cv_splits.py:L46
+EDGE cv_splits.py --imports_from [EXTRACTED context=import]--> paths.py at=utils/cv_splits.py:L46
+EDGE modeling.py --imports_from [EXTRACTED context=import]--> cv_splits.py at=utils/modeling.py:L51
+EDGE cv_splits.py --contains [EXTRACTED]--> generate_cv_splits() at=utils/cv_splits.py:L272
+EDGE generate_cv_splits() --calls [EXTRACTED context=call]--> yaml at=utils/cv_splits.py:L358
+EDGE modeling.py --imports [EXTRACTED context=import]--> generate_cv_splits() at=utils/modeling.py:L51
+EDGE modeling.py --imports [EXTRACTED context=import]--> get_case_study_dir() at=utils/modeling.py:L190
+EDGE modeling.py --imports [EXTRACTED context=import]--> yaml at=utils/modeling.py:L40
+EDGE modeling.py --imports_from [EXTRACTED context=import]--> paths.py at=utils/modeling.py:L190
+EDGE modeling.py --contains [EXTRACTED]--> conformal_quantile() at=utils/modeling.py:L114
+EDGE modeling.py --contains [EXTRACTED]--> resolve_linear_params() at=utils/modeling.py:L1677
+EDGE modeling.py --contains [EXTRACTED]--> compute_classification_metrics() at=utils/modeling.py:L2298
+EDGE modeling.py --contains [EXTRACTED]--> array_sha256() at=utils/modeling.py:L69
+EDGE paths.py --contains [EXTRACTED]--> get_case_study_dir() at=utils/paths.py:L302
